@@ -1,0 +1,86 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { portfolioData } from "@/data/portfolio";
+
+export default function Contact() {
+  return (
+    <section id="contact" className="py-24 md:py-40 bg-background relative overflow-hidden">
+      <div className="container mx-auto px-6 md:px-12 max-w-7xl relative z-10">
+        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+          
+          <div className="lg:w-2/3">
+            <motion.h2
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8 }}
+              className="text-5xl md:text-7xl lg:text-8xl font-display font-medium leading-[1.1] tracking-tight mb-8"
+            >
+              LET'S BUILD<br />
+              <span className="text-secondary">SOMETHING</span><br />
+              USEFUL.
+            </motion.h2>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <a
+                href={`mailto:${portfolioData.profile.email}`}
+                className="inline-block group"
+              >
+                <div className="flex items-center space-x-4 border-b border-border pb-4 hover:border-accent transition-colors">
+                  <span className="text-xl md:text-2xl font-mono text-primary group-hover:text-accent transition-colors">
+                    GET IN TOUCH ↗
+                  </span>
+                </div>
+              </a>
+            </motion.div>
+          </div>
+
+          <div className="lg:w-1/3 flex flex-col justify-end">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="mb-12"
+            >
+              <h4 className="font-mono text-xs text-secondary mb-4 tracking-widest uppercase">AVAILABLE FOR</h4>
+              <ul className="space-y-2 text-sm font-medium">
+                <li>Full-time roles</li>
+                <li>Internships</li>
+                <li>Freelance</li>
+                <li>Collaborations</li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <h4 className="font-mono text-xs text-secondary mb-4 tracking-widest uppercase">SOCIALS</h4>
+              <ul className="flex space-x-6 text-sm font-mono">
+                <li>
+                  <a href={`mailto:${portfolioData.profile.email}`} className="hover:text-accent transition-colors">EMAIL</a>
+                </li>
+                <li>
+                  <a href={portfolioData.profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">LINKEDIN</a>
+                </li>
+                <li>
+                  <a href={portfolioData.profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">GITHUB</a>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  );
+}
