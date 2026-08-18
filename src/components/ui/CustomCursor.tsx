@@ -11,10 +11,9 @@ export default function CustomCursor() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Disable on touch devices
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    setIsVisible(true);
+    const timer = setTimeout(() => setIsVisible(true), 0);
 
     const updateMousePosition = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
@@ -32,6 +31,10 @@ export default function CustomCursor() {
         setCursorVariant("interactive");
       } else if (target.closest("[data-cursor='project']")) {
         setCursorVariant("project");
+      } else if (target.closest("[data-cursor='experiment']")) {
+        setCursorVariant("experiment");
+      } else if (target.closest("[data-cursor='technology']")) {
+        setCursorVariant("technology");
       } else {
         setCursorVariant("default");
       }
@@ -41,6 +44,7 @@ export default function CustomCursor() {
     window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
+      clearTimeout(timer);
       window.removeEventListener("mousemove", updateMousePosition);
       window.removeEventListener("mouseover", handleMouseOver);
     };
@@ -67,13 +71,39 @@ export default function CustomCursor() {
       mixBlendMode: "difference" as const,
     },
     project: {
-      x: mousePosition.x - 40,
-      y: mousePosition.y - 40,
-      width: 80,
-      height: 80,
+      x: mousePosition.x + 15,
+      y: mousePosition.y + 15,
+      width: "auto",
+      height: "auto",
+      padding: "8px 16px",
+      borderRadius: "9999px",
       backgroundColor: "var(--color-primary)",
       color: "var(--color-background)",
       mixBlendMode: "normal" as const,
+    },
+    experiment: {
+      x: mousePosition.x + 15,
+      y: mousePosition.y + 15,
+      width: "auto",
+      height: "auto",
+      padding: "8px 16px",
+      borderRadius: "9999px",
+      backgroundColor: "transparent",
+      border: "1px dashed var(--color-primary)",
+      color: "var(--color-primary)",
+      mixBlendMode: "difference" as const,
+    },
+    technology: {
+      x: mousePosition.x + 15,
+      y: mousePosition.y + 15,
+      width: "auto",
+      height: "auto",
+      padding: "8px 16px",
+      borderRadius: "9999px",
+      backgroundColor: "transparent",
+      border: "1px solid var(--color-accent)",
+      color: "var(--color-accent)",
+      mixBlendMode: "screen" as const,
     },
   };
 
@@ -89,7 +119,9 @@ export default function CustomCursor() {
         mass: 0.5,
       }}
     >
-      {cursorVariant === "project" && <span>VIEW</span>}
+      {cursorVariant === "project" && <span className="whitespace-nowrap">OPEN PROJECT ↗</span>}
+      {cursorVariant === "experiment" && <span className="whitespace-nowrap">RUN EXPERIMENT ↗</span>}
+      {cursorVariant === "technology" && <span className="whitespace-nowrap">EXPLORE ↗</span>}
     </motion.div>
   );
 }

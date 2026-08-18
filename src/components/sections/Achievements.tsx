@@ -1,14 +1,56 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
+import { useEffect, useRef, useState } from "react";
+
+function AnimatedCounter({ value }: { value: string }) {
+  // Extract number and suffix (like "50+", "10k+", "2")
+  const match = value.match(/^(\d+)(.*)$/);
+  const number = match ? parseInt(match[1], 10) : 0;
+  const suffix = match ? match[2] : value;
+  
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    if (isInView && number > 0) {
+      const duration = 2000;
+      const startTime = performance.now();
+      
+      const updateCounter = (currentTime: number) => {
+        const elapsedTime = currentTime - startTime;
+        const progress = Math.min(elapsedTime / duration, 1);
+        
+        // easeOutQuart
+        const easeProgress = 1 - Math.pow(1 - progress, 4);
+        setCount(Math.floor(easeProgress * number));
+        
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        } else {
+          setCount(number);
+        }
+      };
+      
+      requestAnimationFrame(updateCounter);
+    }
+  }, [isInView, number]);
+
+  return (
+    <span ref={ref}>
+      {number > 0 ? count : ""}{suffix}
+    </span>
+  );
+}
 
 export default function Achievements() {
   const achievements = [
-    { label: "GITHUB", value: portfolioData.achievements.github },
-    { label: "PROJECTS", value: portfolioData.achievements.projects },
-    { label: "USERS", value: portfolioData.achievements.users },
-    { label: "AWARDS", value: portfolioData.achievements.awards },
+    { label: "DIPLOMA", value: portfolioData.achievements.diploma },
+    { label: "SSC", value: portfolioData.achievements.ssc },
+    { label: "POLYCET", value: portfolioData.achievements.polycet },
+    { label: "ECET", value: portfolioData.achievements.ecet },
   ];
 
   return (
@@ -24,7 +66,7 @@ export default function Achievements() {
               transition={{ duration: 0.6 }}
             >
               <h2 className="font-mono text-sm tracking-widest text-secondary mb-4 uppercase">
-                04 / PROOF
+                08 / PROOF
               </h2>
               <div className="h-[1px] w-full bg-border" />
             </motion.div>
@@ -41,7 +83,9 @@ export default function Achievements() {
                   transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
                 >
                   <h4 className="font-mono text-xs text-secondary mb-3 tracking-widest">{item.label}</h4>
-                  <p className="text-3xl font-display font-medium text-primary">{item.value}</p>
+                  <p className="text-3xl md:text-4xl font-display font-medium text-primary">
+                    <AnimatedCounter value={item.value} />
+                  </p>
                 </motion.div>
               ))}
             </div>

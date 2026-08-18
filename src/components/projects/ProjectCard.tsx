@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import ProjectVisual from "./ProjectVisual";
 
 type ProjectType = {
   id: string;
@@ -32,8 +33,8 @@ export default function ProjectCard({ project, index }: { project: ProjectType; 
         
         {/* Project Info */}
         <div className="lg:w-1/2 flex flex-col justify-center order-2 lg:order-1">
-          <div className="mb-8">
-            <span className="font-mono text-xs text-secondary tracking-widest mb-4 block">
+          <div className="mb-8 transition-transform duration-700 ease-out group-hover:translate-x-2">
+            <span className="font-mono text-xs text-secondary tracking-widest mb-4 block transition-colors duration-500 group-hover:text-primary">
               PROJECT / 0{index + 1} — {project.year}
             </span>
             <h3 className="text-4xl md:text-5xl font-display font-medium tracking-tight mb-4 group-hover:text-accent transition-colors duration-500">
@@ -93,31 +94,32 @@ export default function ProjectCard({ project, index }: { project: ProjectType; 
         </div>
 
         {/* Project Image / Visual */}
-        <div className="lg:w-1/2 order-1 lg:order-2">
+        <motion.div 
+          className="lg:w-1/2 order-1 lg:order-2"
+          initial={{ clipPath: "inset(0 100% 0 0)" }}
+          whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div 
-            className="aspect-[4/3] bg-surface border border-border relative overflow-hidden flex items-center justify-center cursor-none"
+            className="aspect-[4/3] bg-surface border border-border relative overflow-hidden flex items-center justify-center cursor-none group/visual"
             data-cursor="project"
           >
-            {/* The actual image would go here. For now we use a styled placeholder that fits the Digital DNA vibe. */}
-            <div className="absolute inset-0 bg-gradient-to-br from-background to-surface opacity-50 mix-blend-overlay"></div>
+            {/* Background texture (Parallax layer 1) */}
+            <div className="absolute inset-0 bg-gradient-to-br from-background to-surface opacity-50 mix-blend-overlay transition-transform duration-700 ease-out group-hover:-translate-x-1"></div>
             
-            <motion.div 
-              className="text-center p-8 z-10"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="font-mono text-sm text-secondary mb-2 opacity-50">INITIALIZING PREVIEW...</div>
-              <div className="font-display text-2xl tracking-widest opacity-20">VISUAL DATA NOT FOUND</div>
-            </motion.div>
+            {/* The interactive visual (Parallax layer 2) */}
+            <div className="absolute inset-0 w-full h-full transition-transform duration-700 ease-out group-hover:translate-x-1 scale-[1.02]">
+              <ProjectVisual projectId={project.id} />
+            </div>
             
             {/* Animated decorative grid */}
-            <div className="absolute inset-0" style={{
+            <div className="absolute inset-0 transition-opacity duration-500 opacity-20 group-hover/visual:opacity-10 pointer-events-none" style={{
               backgroundImage: 'radial-gradient(var(--color-border) 1px, transparent 1px)',
               backgroundSize: '24px 24px',
-              opacity: 0.2
             }}></div>
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </motion.div>

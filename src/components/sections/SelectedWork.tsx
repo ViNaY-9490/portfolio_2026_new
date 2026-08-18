@@ -16,7 +16,7 @@ export default function SelectedWork() {
           className="mb-24"
         >
           <h2 className="font-mono text-sm tracking-widest text-secondary mb-4 uppercase">
-            02 / SELECTED WORK
+            05 / THE BUILD
           </h2>
           <div className="h-[1px] w-full bg-border" />
         </motion.div>

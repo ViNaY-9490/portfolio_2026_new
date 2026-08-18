@@ -17,7 +17,7 @@ export default function Contact() {
               transition={{ duration: 0.8 }}
               className="text-5xl md:text-7xl lg:text-8xl font-display font-medium leading-[1.1] tracking-tight mb-8"
             >
-              LET'S BUILD<br />
+              LET&apos;S BUILD<br />
               <span className="text-secondary">SOMETHING</span><br />
               USEFUL.
             </motion.h2>
@@ -51,9 +51,8 @@ export default function Contact() {
             >
               <h4 className="font-mono text-xs text-secondary mb-4 tracking-widest uppercase">AVAILABLE FOR</h4>
               <ul className="space-y-2 text-sm font-medium">
-                <li>Full-time roles</li>
+                <li>Entry-level roles</li>
                 <li>Internships</li>
-                <li>Freelance</li>
                 <li>Collaborations</li>
               </ul>
             </motion.div>
@@ -79,6 +78,13 @@ export default function Contact() {
             </motion.div>
           </div>
           
+        </div>
+        
+        {/* Hidden easter egg hint */}
+        <div className="absolute bottom-8 right-12 opacity-5 font-mono text-[10px] pointer-events-none select-none text-right">
+          <p>Type &apos;hello&apos;</p>
+          <p>Press &apos;V&apos;</p>
+          <p>Cmd+K: &apos;VINOVA&apos;</p>
         </div>
       </div>
     </section>

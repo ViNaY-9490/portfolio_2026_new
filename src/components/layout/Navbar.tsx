@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
+import { useAppStore } from "@/store";
+import { Search } from "lucide-react";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 50) {
@@ -21,23 +23,34 @@ export default function Navbar() {
     { name: "WORK", href: "#work" },
     { name: "ABOUT", href: "#about" },
     { name: "EXPERIENCE", href: "#experience" },
+    { name: "LAB", href: "#lab" },
   ];
+
+  const { toggleCommandPalette } = useAppStore();
 
   return (
     <motion.header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-in-out ${
         isScrolled
-          ? "py-4 bg-background/80 backdrop-blur-md border-b border-border shadow-sm"
+          ? "py-3 bg-background/80 backdrop-blur-md border-b border-border shadow-sm"
           : "py-8 bg-transparent border-b border-transparent"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
+      <motion.div 
+        className="absolute top-0 left-0 right-0 h-[2px] bg-accent/80 origin-left z-50"
+        style={{ scaleX: scrollYProgress }}
+      />
+      
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center max-w-7xl">
-        <Link href="/" className="font-display font-bold text-xl tracking-tight z-50 hover:text-accent transition-colors">
-          {portfolioData.profile.name.split(" ")[0]}
-          <span className="text-accent">.</span>
+        <Link href="/" className="font-display font-bold text-xl tracking-tight z-50 group flex items-baseline">
+          <span className="text-primary group-hover:text-accent transition-colors duration-300">VINAY</span>
+          <span className="text-accent group-hover:animate-pulse">.</span>
+          <span className="text-xs font-mono ml-2 opacity-0 group-hover:opacity-50 transition-opacity duration-300 text-secondary">
+            / 2026
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -55,18 +68,34 @@ export default function Navbar() {
             ))}
           </ul>
           
+          <button
+            onClick={toggleCommandPalette}
+            className="flex items-center space-x-2 px-3 py-1.5 bg-surface border border-border rounded-sm hover:bg-border transition-colors font-mono text-xs text-secondary group"
+            title="Command Palette"
+          >
+            <Search className="w-3 h-3 group-hover:text-primary transition-colors" />
+            <span className="opacity-70 group-hover:opacity-100 transition-opacity">CMD+K</span>
+          </button>
           <a
             href="#contact"
             className="px-5 py-2 border border-border text-sm font-mono hover:bg-primary hover:text-background transition-colors duration-300 rounded-sm"
           >
-            LET'S TALK
+            LET&apos;S TALK
           </a>
         </nav>
 
-        {/* Mobile menu button (Simplified for this version) */}
-        <button className="md:hidden text-primary font-mono text-sm">
-          MENU
-        </button>
+        {/* Mobile menu button */}
+        <div className="flex items-center space-x-4 md:hidden">
+          <button
+            onClick={toggleCommandPalette}
+            className="text-secondary hover:text-primary transition-colors"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+          <button className="text-primary font-mono text-sm">
+            MENU
+          </button>
+        </div>
       </div>
     </motion.header>
   );

@@ -1,114 +1,250 @@
 export const portfolioData = {
   profile: {
-    name: "ALEXANDER CHEN",
-    title: "Software Engineer · Creative Technologist",
-    valueProposition: "I build fast, thoughtful digital products at the intersection of engineering, design, and emerging technology.",
-    location: "San Francisco, CA",
-    availability: "Available for opportunities",
-    email: "hello@example.com",
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    name: "NAIDU VINAY KUMAR REDDY",
+    title: "Builder. Engineer. Always Learning.",
+    valueProposition: "Information Technology student and hands-on software builder exploring AI, Python, web development, automation, and real-world product engineering.",
+    location: "Bhimavaram, India",
+    availability: "Available for internships, collaborations, and entry-level opportunities",
+    email: "mr.vinay9490@gmail.com",
+    github: "https://github.com/ViNaY-9490",
+    linkedin: "https://www.linkedin.com/in/n-vinay-kumar-reddy",
+    image: "https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay_2026_pic-removebg-preview.png?raw=true"
   },
   identity: {
-    intro: "I’m a developer who enjoys turning complex problems into simple, useful experiences. With a background in both systems architecture and interaction design, I bridge the gap between technical execution and human-centered product development.",
-    focus: ["Frontend Architecture", "UI/UX Engineering", "Web Animation", "Performance Optimization"],
-    learning: ["Rust", "WebGL", "GenAI Agents"],
+    intro: "I didn't start with a roadmap. I started with questions.",
+    story: [
+      "Coming from a small village near Nellore, resources were limited but curiosity was not. Every new semester brought uncertainty—new subjects, new expectations, and the constant pressure to figure life out early.",
+      "When I didn't understand something, I stayed back. When code didn't work, I broke it apart. When I lacked guidance, I learned to guide myself. Late nights became normal. Confusion became familiar.",
+      "Slowly, problems stopped feeling scary—they became challenges waiting to be solved. Projects like VINOVA were born from this mindset. I didn't know everything required to build it, but I knew the system I wanted to exist.",
+      "This journey shaped my engineering identity: I focus on fundamentals, adapt faster than comfort allows, take ownership of what I build, and finish what I start."
+    ],
+    quotes: [
+      "WHEN CODE DIDN'T WORK, I BROKE IT APART.",
+      "EVERY PROJECT TAUGHT ME SOMETHING THE CLASSROOM COULDN'T."
+    ],
+    learning: ["AI systems", "Full-stack development", "System design", "Cloud / deployment", "Advanced data structures"]
   },
+  education: [
+    {
+      id: "ssc",
+      title: "SSC",
+      institution: "State Board",
+      score: "556 / 600",
+      year: "Completed",
+      reflection: "This was my first proof that discipline can change destiny."
+    },
+    {
+      id: "polycet",
+      title: "POLYCET",
+      institution: "Entrance Exam",
+      score: "Rank 2970",
+      year: "2023",
+      reflection: "Confusion dominated my mind, but I chose the Diploma route."
+    },
+    {
+      id: "diploma",
+      title: "DIPLOMA — COMPUTER ENGINEERING",
+      institution: "SV Polytechnic, Tirupati",
+      score: "92%",
+      year: "2023 — 2026",
+      reflection: "Alone, no friends, only dreams. Learned programming through self-driven experimentation."
+    },
+    {
+      id: "ecet",
+      title: "ECET",
+      institution: "Entrance Exam",
+      score: "Rank 344",
+      year: "2026",
+      reflection: "A gateway to the next level of engineering."
+    },
+    {
+      id: "btech",
+      title: "B.TECH — INFORMATION TECHNOLOGY",
+      institution: "Vishnu Institute of Technology, Bhimavaram",
+      score: "Lateral Entry / Second Year",
+      year: "2026 — Present",
+      reflection: "Actively seeking opportunities to contribute and grow."
+    }
+  ],
+  experience: [
+    {
+      year: "2026",
+      role: "PATH APPRENTICESHIP (6 MONTHS)",
+      company: "Thoughtworks",
+      achievements: [
+        "Completed a blended learning and internship program.",
+        "Strengthened fundamentals in software engineering practices.",
+        "Gained exposure to real-world development environments."
+      ],
+      technologies: ["Software Engineering", "Agile", "Problem Solving"]
+    }
+  ],
   skills: [
     {
-      category: "ENGINEERING",
+      category: "LANGUAGES",
       items: [
-        { name: "Frontend", technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
-        { name: "Backend", technologies: ["Node.js", "Python", "REST APIs", "GraphQL", "PostgreSQL"] },
+        { name: "Python", technologies: ["VINOVA", "PDF CHATBOT", "COGNITIVE RADAR"] },
+        { name: "Java", technologies: ["ANDROID APPS"] },
+        { name: "C", technologies: ["SYSTEM PROGRAMMING"] },
+        { name: "JavaScript", technologies: ["INNOWORKS", "BROWSER TOOLS"] },
+        { name: "SQL", technologies: ["DATABASE MANAGEMENT"] },
       ],
     },
     {
-      category: "DATA / AI",
+      category: "WEB",
       items: [
-        { name: "Machine Learning", technologies: ["PyTorch", "TensorFlow", "Scikit-Learn"] },
-        { name: "Applied AI", technologies: ["LLMs", "OpenAI API", "LangChain", "Vector Databases"] },
+        { name: "React.js", technologies: ["FRONTEND"] },
+        { name: "Node.js", technologies: ["BACKEND"] },
+        { name: "Django", technologies: ["WEB FRAMEWORK"] },
       ],
     },
     {
-      category: "TOOLS",
+      category: "AI / DATA",
       items: [
-        { name: "DevOps", technologies: ["Git", "Docker", "CI/CD", "AWS", "Vercel"] },
-        { name: "Design", technologies: ["Figma", "Adobe CC", "Spline"] },
+        { name: "OpenAI", technologies: ["VINOVA"] },
+        { name: "LangChain", technologies: ["PDF CHATBOT"] },
+        { name: "NumPy & Pandas", technologies: ["MACHINE LEARNING"] },
+        { name: "Matplotlib", technologies: ["DATA VISUALIZATION"] },
+      ],
+    },
+    {
+      category: "DESKTOP / CREATIVE",
+      items: [
+        { name: "Tkinter", technologies: ["VINOVA GUI"] },
+        { name: "Pygame", technologies: ["SPACE SHOOTER"] },
+      ],
+    },
+    {
+      category: "SYSTEMS",
+      items: [
+        { name: "Linux", technologies: ["Kali Linux", "Ethical Hacking"] },
+        { name: "Networking", technologies: ["Protocols", "Security"] },
+      ],
+    },
+    {
+      category: "AUTOMATION",
+      items: [
+        { name: "n8n", technologies: ["PDF CHATBOT"] },
       ],
     },
   ],
   projects: [
     {
-      id: "ai-workflow-platform",
-      title: "AI WORKFLOW PLATFORM",
-      description: "An intelligent automation platform that reduces repetitive operational work.",
-      problem: "Operations teams were spending 20+ hours a week manually triaging and categorizing incoming requests from various channels.",
-      solution: "Built a centralized platform that uses LLMs to automatically categorize, route, and draft responses for incoming requests.",
-      role: "Full-Stack Developer",
-      technologies: ["Next.js", "TypeScript", "Python", "OpenAI API", "PostgreSQL"],
-      impact: "Reduced manual processing time by 60% and improved response times.",
-      year: "2025",
-      github: "https://github.com/example/project",
-      demo: "https://example.com",
-      image: "/projects/project-1.jpg" // Placeholder
-    },
-    {
-      id: "fintech-dashboard",
-      title: "FINTECH ANALYTICS",
-      description: "A high-performance data visualization dashboard for financial analysts.",
-      problem: "Existing tools were slow and couldn't handle rendering thousands of data points smoothly in the browser.",
-      solution: "Developed a custom WebGL charting engine and optimized React rendering pipeline for complex datasets.",
-      role: "Frontend Architect",
-      technologies: ["React", "TypeScript", "WebGL", "Tailwind CSS"],
-      impact: "Achieved 60fps rendering for 100k+ data points, adopted by 3 enterprise clients.",
-      year: "2024",
-      github: "https://github.com/example/project2",
-      demo: "https://example.com",
-      image: "/projects/project-2.jpg"
-    },
-    {
-      id: "developer-tool",
-      title: "CLI COMPANION",
-      description: "A terminal-based workflow manager for fast-moving engineering teams.",
-      problem: "Onboarding new developers took days due to complex local environment setups.",
-      solution: "Created an interactive CLI tool that automates environment provisioning and securely manages secrets.",
-      role: "Systems Engineer",
-      technologies: ["Go", "Cobra", "Docker API"],
-      impact: "Reduced developer onboarding time from 3 days to 15 minutes.",
-      year: "2024",
-      github: "https://github.com/example/project3",
+      id: "vinova",
+      title: "VINOVA",
+      subtitle: "AI VOICE OPERATING SYSTEM",
+      description: "An AI-powered voice assistant and system-control application built with Python and Tkinter.",
+      problem: "I wanted a hands-free way to control my system and interact with an AI directly from the desktop.",
+      solution: "Built a complete system that handles voice input, routes it to OpenAI for intelligent responses, or executes system-level commands like shutting down or opening applications.",
+      role: "Solo Developer",
+      technologies: ["Python", "Tkinter", "OpenAI API", "Speech Recognition", "Automation"],
+      impact: "Learned module integration, API handling, and system permissions through hands-on failure and fixing.",
+      year: "2026",
+      github: "https://github.com/ViNaY-9490",
       demo: "",
-      image: "/projects/project-3.jpg"
+      image: "/projects/vinova.jpg"
+    },
+    {
+      id: "innoworks",
+      title: "INNOWORKS",
+      subtitle: "PROJECT COLLABORATION PLATFORM",
+      description: "A platform where users can post projects, discover ideas, fork them, and collaborate.",
+      problem: "Students and developers needed a place to share ideas and collaboratively build on each other's work.",
+      solution: "Created a web-based platform focusing on community-driven development and open collaboration workflows.",
+      role: "Full-Stack Developer",
+      technologies: ["Web Technologies", "Database", "Authentication"],
+      impact: "Demonstrated product thinking, platform architecture, and community-driven design.",
+      year: "2026",
+      github: "https://github.com/ViNaY-9490",
+      demo: "",
+      image: "/projects/innoworks.jpg"
+    },
+    {
+      id: "github-analyzer",
+      title: "GITHUB ANALYZER",
+      subtitle: "REPOSITORY INSIGHTS",
+      description: "An application that analyzes GitHub repositories and profiles to present useful insights.",
+      problem: "Extracting meaningful statistics and activity metrics from raw GitHub profiles.",
+      solution: "Built an interactive visualization tool that displays languages, commits, stars, and contributor activity.",
+      role: "Developer",
+      technologies: ["API Integration", "Data Visualization", "JavaScript"],
+      impact: "Deepened understanding of REST APIs and data parsing.",
+      year: "2026",
+      github: "https://github.com/ViNaY-9490",
+      demo: "",
+      image: "/projects/github.jpg"
+    },
+    {
+      id: "virtual-mouse",
+      title: "VIRTUAL MOUSE",
+      subtitle: "GESTURE CONTROL",
+      description: "A computer vision project that allows controlling the mouse cursor using hand gestures.",
+      problem: "Exploring touchless interaction with desktop environments.",
+      solution: "Used computer vision libraries to track hand landmarks and map them to screen coordinates.",
+      role: "Developer",
+      technologies: ["Python", "OpenCV", "MediaPipe"],
+      impact: "Gained practical experience with real-time video processing and hardware control.",
+      year: "2025",
+      github: "https://github.com/ViNaY-9490",
+      demo: "",
+      image: "/projects/mouse.jpg"
+    },
+    {
+      id: "pdf-chatbot",
+      title: "PDF CHATBOT",
+      subtitle: "INTELLIGENT DOCUMENT QA",
+      description: "An intelligent chatbot that can answer questions extracted directly from PDF documents.",
+      problem: "Manually searching through large documents for specific answers is inefficient.",
+      solution: "Implemented two approaches: a Python-based LangChain script and an n8n automated workflow to parse, chunk, vectorize, and query the text.",
+      role: "AI Developer",
+      technologies: ["Python", "LangChain", "n8n", "Vector DBs", "LLMs"],
+      impact: "Mastered vectorization concepts, chunking logic, and workflow automation.",
+      year: "2025",
+      github: "https://github.com/ViNaY-9490",
+      demo: "",
+      image: "/projects/pdf.jpg"
     }
   ],
-  experience: [
+  archive: [
     {
-      year: "2025 – PRESENT",
-      role: "SOFTWARE ENGINEER",
-      company: "Stark Industries",
-      achievements: [
-        "Architected and deployed a new micro-frontend architecture using Next.js, reducing build times by 40%.",
-        "Led a team of 3 developers to migrate a legacy React application to TypeScript.",
-        "Implemented a custom design system that increased design-to-code velocity by 30%."
-      ],
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Storybook"]
+      year: "2026",
+      items: [
+        { title: "VINOVA", type: "AI System" },
+        { title: "INNOWORKS", type: "Web Platform" },
+        { title: "GITHUB ANALYZER", type: "Data Tool" },
+        { title: "COGNITIVE RADAR", type: "Experimental AI" }
+      ]
     },
     {
-      year: "2023 – 2025",
-      role: "FRONTEND DEVELOPER",
-      company: "Acme Corp",
-      achievements: [
-        "Developed 15+ interactive landing pages that generated over $2M in pipeline revenue.",
-        "Optimized web performance, achieving a 95+ Lighthouse score across all key pages.",
-        "Integrated deeply with headless CMS platforms (Sanity) for dynamic content delivery."
-      ],
-      technologies: ["React", "Gatsby", "GraphQL", "Sanity"]
+      year: "2025",
+      items: [
+        { title: "PDF CHATBOT", type: "RAG System" },
+        { title: "VIRTUAL MOUSE", type: "Computer Vision" },
+        { title: "BROWSER TOOLS", type: "Chrome Extensions" }
+      ]
+    },
+    {
+      year: "2024",
+      items: [
+        { title: "ANDROID MUSIC APP", type: "Java / XML" },
+        { title: "TO-DO APP", type: "Mobile Application" },
+        { title: "SPACE SHOOTER", type: "Pygame" },
+        { title: "MINE PREDICTION", type: "Machine Learning" }
+      ]
     }
   ],
   achievements: {
-    github: "50+ Repositories",
-    projects: "12 Shipped",
-    users: "10k+ Monthly",
-    awards: "2 Hackathon Wins"
-  }
+    diploma: "92% Diploma",
+    ssc: "556 / 600",
+    polycet: "2970 Rank",
+    ecet: "344 Rank"
+  },
+  philosophy: [
+    "I learn by building.",
+    "I adapt quickly.",
+    "I take ownership.",
+    "I don't wait until I know everything.",
+    "I solve problems by breaking them down.",
+    "Consistency beats talent."
+  ]
 };

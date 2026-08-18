@@ -20,11 +20,11 @@ export default function CapabilityMap() {
           
           <div className="lg:w-2/3">
             <h2 className="font-mono text-sm tracking-widest text-secondary mb-12 uppercase">
-              CAPABILITY MAP
+              06 / SYSTEM (CAPABILITY MAP)
             </h2>
 
             <div className="space-y-16">
-              {portfolioData.skills.map((category, idx) => (
+              {portfolioData.skills.map((category) => (
                 <div key={category.category} className="grid md:grid-cols-3 gap-8">
                   <div className="md:col-span-1">
                     <h3 className="font-mono text-sm text-primary border-l-2 border-accent pl-3">
@@ -39,9 +39,10 @@ export default function CapabilityMap() {
                           {item.technologies.map((tech) => (
                             <li
                               key={tech}
-                              className="font-mono text-sm cursor-pointer transition-colors duration-300"
+                              className="font-mono text-sm cursor-none transition-colors duration-300 w-fit"
                               onMouseEnter={() => setHoveredTech(tech)}
                               onMouseLeave={() => setHoveredTech(null)}
+                              data-cursor="technology"
                               style={{
                                 color: hoveredTech === tech ? "var(--color-accent)" : "var(--color-primary)",
                                 transform: hoveredTech === tech ? "translateX(4px)" : "none",

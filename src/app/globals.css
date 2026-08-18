@@ -14,8 +14,54 @@
 }
 
 @layer base {
+  /* Mode: Default */
+  .mode-default {
+    --color-background: #050505;
+    --color-surface: #0a0a0a;
+    --color-primary: #f8f8f2;
+    --color-secondary: #888888;
+    --color-border: #1a1a1a;
+    --color-accent: #8B5CF6;
+  }
+
+  /* Mode: Mono */
+  .mode-mono {
+    --color-background: #000000;
+    --color-surface: #111111;
+    --color-primary: #ffffff;
+    --color-secondary: #666666;
+    --color-border: #333333;
+    --color-accent: #ffffff;
+  }
+
+  /* Mode: Grid */
+  .mode-grid {
+    --color-background: #050505;
+    --color-surface: #0f0f0f;
+    --color-primary: #e0e0e0;
+    --color-secondary: #707070;
+    --color-border: #222222;
+    --color-accent: #8B5CF6;
+    background-image: linear-gradient(var(--color-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: center center;
+  }
+
+  /* Mode: Signal */
+  .mode-signal {
+    --color-background: #0a0a0a;
+    --color-surface: #141414;
+    --color-primary: #00ff41; /* hacker green */
+    --color-secondary: #008f11;
+    --color-border: #003b00;
+    --color-accent: #00ff41;
+  }
+}
+
+@layer base {
   body {
-    @apply bg-background text-primary font-sans antialiased;
+    @apply bg-background text-primary font-sans antialiased overflow-x-hidden;
     /* Custom scrollbar */
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) var(--color-background);
@@ -48,5 +94,33 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  /* Scanline effect for signal mode */
+  .mode-signal::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 999;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  .animate-scanline {
+    animation: scanline 2.5s linear infinite;
   }
 }
