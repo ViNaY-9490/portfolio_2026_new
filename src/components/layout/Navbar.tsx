@@ -9,6 +9,7 @@ import { Search } from "lucide-react";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -85,18 +86,52 @@ export default function Navbar() {
         </nav>
 
         {/* Mobile menu button */}
-        <div className="flex items-center space-x-4 md:hidden">
+        <div className="flex items-center space-x-4 md:hidden z-50">
           <button
             onClick={toggleCommandPalette}
             className="text-secondary hover:text-primary transition-colors"
           >
             <Search className="w-4 h-4" />
           </button>
-          <button className="text-primary font-mono text-sm">
-            MENU
+          <button 
+            className="text-primary font-mono text-sm uppercase tracking-widest relative w-12 h-6 flex items-center justify-end"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? "CLOSE" : "MENU"}
           </button>
         </div>
       </div>
+
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl border-b border-border flex flex-col justify-center items-center md:hidden pt-20"
+        >
+          <nav className="flex flex-col items-center space-y-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="font-display text-4xl font-medium tracking-tight hover:text-accent transition-colors"
+              >
+                {link.name}
+              </Link>
+            ))}
+            <a
+              href="#contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="mt-8 px-8 py-3 border border-border text-sm font-mono hover:bg-primary hover:text-background transition-colors duration-300 rounded-sm"
+            >
+              LET&apos;S TALK
+            </a>
+          </nav>
+        </motion.div>
+      )}
     </motion.header>
   );
 }

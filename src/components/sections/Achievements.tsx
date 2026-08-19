@@ -95,20 +95,25 @@ export default function Achievements() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6"
+              className="mt-16 p-8 relative overflow-hidden group border border-border hover:border-transparent transition-colors duration-500 bg-background"
             >
-              <div>
-                <h4 className="font-display text-xl mb-1">WANT THE FULL STORY?</h4>
-                <p className="text-sm font-sans text-secondary">A detailed breakdown of my professional history.</p>
+              <div className="absolute inset-0 bg-gradient-to-r from-accent via-primary to-accent opacity-0 group-hover:opacity-20 animate-[scanline_3s_linear_infinite] pointer-events-none transition-opacity duration-500" />
+              
+              <div className="relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div>
+                  <h4 className="font-display text-xl mb-1 group-hover:text-accent transition-colors duration-500">WANT THE FULL STORY?</h4>
+                  <p className="text-sm font-sans text-secondary">A detailed breakdown of my professional history.</p>
+                </div>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative flex items-center justify-center space-x-2 bg-primary text-background px-6 py-3 rounded-sm font-mono text-sm font-bold hover:bg-accent hover:text-white transition-all duration-300 overflow-hidden"
+                >
+                  <span className="relative z-10">DOWNLOAD RESUME ↗</span>
+                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                </a>
               </div>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-center space-x-2 bg-primary text-background px-6 py-3 rounded-sm font-mono text-sm font-bold hover:bg-accent hover:text-white transition-all duration-300"
-              >
-                <span>DOWNLOAD RESUME ↗</span>
-              </a>
             </motion.div>
           </div>
           

@@ -19,8 +19,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Creative Developer | Portfolio",
-  description: "Building digital experiences that people remember.",
+  title: "VINAY. | Naidu Vinay Kumar Reddy",
+  description: "Portfolio of Vinay Kumar Reddy, an Information Technology engineering student building software across Python, AI, and modern web development.",
+  keywords: ["Vinay Kumar Reddy", "Software Engineer", "Web Developer", "Python", "AI", "Portfolio", "Vishnu Institute of Technology", "Bhimavaram"],
+  openGraph: {
+    title: "VINAY. | Builder & Engineer",
+    description: "Portfolio of Vinay Kumar Reddy, building software across Python, AI, and modern web development.",
+    url: "https://vinay-portfolio.com",
+    siteName: "VINAY. Portfolio",
+    images: [
+      {
+        url: "https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay.jpeg?raw=true",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VINAY. | Software Engineer",
+    description: "Portfolio of Vinay Kumar Reddy, exploring AI, Python, web development, and automation.",
+    images: ["https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay.jpeg?raw=true"],
+  },
 };
 
 export default function RootLayout({

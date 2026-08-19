@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
+import { GitBranch, Briefcase, Mail, ArrowUpRight } from "lucide-react";
 
 export default function Contact() {
   return (
@@ -63,16 +64,34 @@ export default function Contact() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <h4 className="font-mono text-xs text-secondary mb-4 tracking-widest uppercase">SOCIALS</h4>
-              <ul className="flex space-x-6 text-sm font-mono">
+              <h4 className="font-mono text-xs text-secondary mb-6 tracking-widest uppercase">SOCIALS</h4>
+              <ul className="flex flex-col space-y-4 text-sm font-mono">
                 <li>
-                  <a href={`mailto:${portfolioData.profile.email}`} className="hover:text-accent transition-colors">EMAIL</a>
+                  <a href={`mailto:${portfolioData.profile.email}`} className="group flex items-center space-x-3 text-secondary hover:text-accent transition-colors w-fit">
+                    <div className="p-1.5 rounded-sm border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <span>EMAIL</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" />
+                  </a>
                 </li>
                 <li>
-                  <a href={portfolioData.profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">LINKEDIN</a>
+                  <a href={portfolioData.profile.linkedin} target="_blank" rel="noopener noreferrer" className="group flex items-center space-x-3 text-secondary hover:text-accent transition-colors w-fit">
+                    <div className="p-1.5 rounded-sm border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300">
+                      <Briefcase className="w-4 h-4" />
+                    </div>
+                    <span>LINKEDIN</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" />
+                  </a>
                 </li>
                 <li>
-                  <a href={portfolioData.profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">GITHUB</a>
+                  <a href={portfolioData.profile.github} target="_blank" rel="noopener noreferrer" className="group flex items-center space-x-3 text-secondary hover:text-accent transition-colors w-fit">
+                    <div className="p-1.5 rounded-sm border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300">
+                      <GitBranch className="w-4 h-4" />
+                    </div>
+                    <span>GITHUB</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" />
+                  </a>
                 </li>
               </ul>
             </motion.div>

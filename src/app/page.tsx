@@ -11,6 +11,7 @@ import Achievements from "@/components/sections/Achievements";
 import Philosophy from "@/components/sections/Philosophy";
 import Contact from "@/components/sections/Contact";
 import InteractiveGridBackground from "@/components/ui/InteractiveGridBackground";
+import { GitBranch, Briefcase, Mail } from "lucide-react";
 
 export default function Home() {
   return (
@@ -46,10 +47,25 @@ export default function Home() {
               <p>Bhimavaram</p>
             </div>
 
-            <div className="flex space-x-6 font-mono text-xs text-primary pt-4 border-t border-border/50 w-full max-w-xs justify-center">
-              <a href="https://github.com/ViNaY-9490" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">GitHub</a>
-              <a href="https://www.linkedin.com/in/vinay-kumar-reddy-naidu-356396263/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">LinkedIn</a>
-              <a href="mailto:naiduvinaykumarreddy04@gmail.com" className="hover:text-accent transition-colors">Email</a>
+            <div className="flex space-x-8 font-mono text-xs text-primary pt-6 border-t border-border/50 w-full max-w-sm justify-center">
+              <a href="https://github.com/ViNaY-9490" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-2 hover:text-accent transition-colors">
+                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <GitBranch className="w-5 h-5" />
+                </div>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/n-vinay-kumar-reddy" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-2 hover:text-accent transition-colors">
+                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <Briefcase className="w-5 h-5" />
+                </div>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:mr.vinay9490@gmail.com" className="group flex flex-col items-center gap-2 hover:text-accent transition-colors">
+                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <span>Email</span>
+              </a>
             </div>
 
             <p className="font-mono text-[10px] text-secondary/50 pt-8">

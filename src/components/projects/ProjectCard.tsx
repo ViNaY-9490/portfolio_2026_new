@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, GitBranch, ExternalLink, FileText } from "lucide-react";
 import ProjectVisual from "./ProjectVisual";
 
 type ProjectType = {
@@ -66,15 +66,16 @@ export default function ProjectCard({ project, index }: { project: ProjectType; 
             </div>
           </div>
 
-          <div className="flex space-x-6 mt-auto">
+          <div className="flex flex-wrap gap-4 mt-auto pt-6 border-t border-border/50">
             {project.demo && (
               <a
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs font-bold flex items-center hover:text-accent transition-colors"
+                className="group flex items-center space-x-2 font-mono text-xs font-bold text-primary hover:text-accent transition-all duration-300 border border-border hover:border-accent bg-surface px-4 py-2 rounded-sm"
               >
-                LIVE PROJECT <ArrowUpRight className="ml-1 w-3 h-3" />
+                <ExternalLink className="w-3.5 h-3.5 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                <span>LIVE PROJECT</span>
               </a>
             )}
             {project.github && (
@@ -82,13 +83,15 @@ export default function ProjectCard({ project, index }: { project: ProjectType; 
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs font-bold flex items-center hover:text-accent transition-colors"
+                className="group flex items-center space-x-2 font-mono text-xs font-bold text-primary hover:text-accent transition-all duration-300 border border-border hover:border-accent bg-surface px-4 py-2 rounded-sm"
               >
-                GITHUB <ArrowUpRight className="ml-1 w-3 h-3" />
+                <GitBranch className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+                <span>GITHUB</span>
               </a>
             )}
-            <button className="font-mono text-xs font-bold flex items-center text-secondary hover:text-primary transition-colors">
-              CASE STUDY <span className="ml-1 opacity-50 text-[10px]">[SOON]</span>
+            <button className="group flex items-center space-x-2 font-mono text-xs font-bold text-secondary hover:text-primary transition-all duration-300 px-4 py-2">
+              <FileText className="w-3.5 h-3.5" />
+              <span>CASE STUDY <span className="opacity-50 text-[10px] ml-1">[SOON]</span></span>
             </button>
           </div>
         </div>
