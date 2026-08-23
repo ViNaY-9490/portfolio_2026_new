@@ -51,17 +51,20 @@ export default function ChatBot() {
       const decoder = new TextDecoder();
       let done = false;
       let assistantText = "";
+      let buffer = "";
 
       while (!done) {
         const { value, done: readerDone } = await reader.read();
         done = readerDone;
         if (value) {
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split('\n');
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || "";
+          
           for (const line of lines) {
-            if (line.startsWith('data: ') && !line.includes('[DONE]')) {
+            if (line.trim().startsWith('data: ') && !line.includes('[DONE]')) {
               try {
-                const data = JSON.parse(line.slice(6));
+                const data = JSON.parse(line.trim().slice(6));
                 const content = data.choices[0]?.delta?.content;
                 if (content) {
                   assistantText += content;
@@ -72,7 +75,7 @@ export default function ChatBot() {
                   });
                 }
               } catch (e) {
-                // Ignore parse errors for incomplete chunks
+                // Ignore parse errors for incomplete JSON
               }
             }
           }

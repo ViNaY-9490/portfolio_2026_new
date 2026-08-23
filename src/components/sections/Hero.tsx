@@ -80,7 +80,7 @@ export default function Hero() {
               </div>
             </MagneticButton>
             
-            <MagneticButton href="/resume.pdf">
+            <MagneticButton href="/mrvinayresume.pdf">
               <div className="group flex items-center justify-center space-x-3 border border-border bg-transparent text-primary px-8 py-4 rounded-sm font-medium hover:border-primary transition-all duration-300 relative overflow-hidden cursor-none" data-cursor="interactive">
                 <span className="relative z-10">DOWNLOAD RESUME</span>
                 <FileText className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity relative z-10 group-hover:-translate-y-1" />

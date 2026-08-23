@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { TestTube, RefreshCw } from "lucide-react";
 
 export default function EngineeringPlayground() {
-  const [particles, setParticles] = useState<number[]>(Array.from({ length: 9 }));
+  const [particles, setParticles] = useState<number[]>(Array.from({ length: 9 }, (_, i) => i));
 
   const shuffle = () => {
     setParticles((prev) => [...prev].sort(() => Math.random() - 0.5));

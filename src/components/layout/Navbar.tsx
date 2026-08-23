@@ -95,7 +95,7 @@ export default function Navbar() {
           <RoleSelector />
           <button
             onClick={toggleCommandPalette}
-            className="text-secondary hover:text-primary transition-colors hidden sm:block"
+            className="text-secondary hover:text-primary transition-colors"
           >
             <Search className="w-4 h-4" />
           </button>

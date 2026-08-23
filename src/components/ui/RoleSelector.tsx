@@ -26,7 +26,7 @@ export default function RoleSelector() {
         data-cursor="interactive"
       >
         <CurrentIcon className="w-4 h-4 text-accent" />
-        <span className="text-xs font-mono hidden sm:inline-block">{currentRole.label}</span>
+        <span className="text-xs font-mono">{currentRole.label}</span>
       </button>
 
       <AnimatePresence>

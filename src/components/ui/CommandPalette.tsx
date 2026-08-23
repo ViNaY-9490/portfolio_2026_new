@@ -46,7 +46,7 @@ export default function CommandPalette() {
     { name: "Open Lab", icon: <Search className="w-4 h-4" />, action: () => router.push("/#lab") },
     { name: "Contact Vinay", icon: <Mail className="w-4 h-4" />, action: () => router.push("/#contact") },
     { name: "View VINOVA", icon: <Monitor className="w-4 h-4 text-accent" />, action: () => { setVisualMode("signal"); router.push("/#vinova"); } },
-    { name: "Download Resume", icon: <FileText className="w-4 h-4" />, action: () => window.open("/resume.pdf", "_blank") },
+    { name: "Download Resume", icon: <FileText className="w-4 h-4" />, action: () => window.open("/mrvinayresume.pdf", "_blank") },
     { name: "Mode: Mono", icon: <Monitor className="w-4 h-4" />, action: () => setVisualMode("mono") },
     { name: "Mode: Grid", icon: <Monitor className="w-4 h-4" />, action: () => setVisualMode("grid") },
     { name: "Mode: Signal", icon: <Monitor className="w-4 h-4" />, action: () => setVisualMode("signal") },

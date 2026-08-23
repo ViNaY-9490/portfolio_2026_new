@@ -105,7 +105,7 @@ export default function Achievements() {
                   <p className="text-sm font-sans text-secondary">A detailed breakdown of my professional history.</p>
                 </div>
                 <a
-                  href="/resume.pdf"
+                  href="/mrvinayresume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="relative flex items-center justify-center space-x-2 bg-primary text-background px-6 py-3 rounded-sm font-mono text-sm font-bold hover:bg-accent hover:text-white transition-all duration-300 overflow-hidden"

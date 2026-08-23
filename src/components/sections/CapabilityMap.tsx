@@ -60,8 +60,8 @@ export default function CapabilityMap() {
             </div>
           </div>
 
-          {/* Contextual Info Panel (desktop only) */}
-          <div className="hidden lg:block lg:w-1/3 relative">
+          {/* Contextual Info Panel */}
+          <div className="w-full lg:w-1/3 relative mt-12 lg:mt-0">
             <div className="sticky top-32 p-8 border border-border bg-background/50 backdrop-blur-sm h-[400px] flex flex-col">
               {hoveredTech ? (
                 <motion.div
@@ -94,7 +94,7 @@ export default function CapabilityMap() {
               ) : (
                 <div className="flex-1 flex items-center justify-center text-center">
                   <p className="font-mono text-xs text-secondary max-w-[200px]">
-                    HOVER OVER A TECHNOLOGY TO SEE WHERE IT WAS APPLIED
+                    HOVER OR TAP A TECHNOLOGY TO SEE WHERE IT WAS APPLIED
                   </p>
                 </div>
               )}

@@ -94,8 +94,8 @@ export default function Journey() {
                         <span className="text-secondary">{edu.year}</span>
                       </div>
 
-                      <div className="overflow-hidden transition-all duration-500" style={{ maxHeight: isHovered ? '100px' : '0px', opacity: isHovered ? 1 : 0 }}>
-                        <div className="pt-4 border-t border-border mt-2 font-sans text-sm text-primary/80 italic">
+                      <div className="overflow-visible mt-2">
+                        <div className="pt-4 border-t border-border font-sans text-sm text-primary/80 italic">
                           &quot;{edu.reflection}&quot;
                         </div>
                       </div>
