@@ -1,3 +1,5 @@
+"use client";
+
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import Origin from "@/components/sections/Origin";
@@ -15,30 +17,72 @@ import InteractiveGridBackground from "@/components/ui/InteractiveGridBackground
 import ChatBot from "@/components/ui/ChatBot";
 import CustomCursor from "@/components/ui/CustomCursor";
 import { GitBranch, Briefcase, Mail } from "lucide-react";
+import { useRole } from "@/context/RoleContext";
+
+import TerminalSection from "@/components/sections/TerminalSection";
+import CodeExplorer from "@/components/sections/CodeExplorer";
+import PerformanceDashboard from "@/components/sections/PerformanceDashboard";
+import EngineeringPlayground from "@/components/sections/EngineeringPlayground";
+import SystemArchitecture from "@/components/sections/SystemArchitecture";
+import HowIThink from "@/components/sections/HowIThink";
 
 export default function Home() {
+  const { role } = useRole();
+
   return (
     <main className="min-h-screen relative selection:bg-accent/30 selection:text-white">
       <InteractiveGridBackground />
-      <CustomCursor />
       <Navbar />
       
       <Hero />
+      
+      {/* Sections shown for everyone */}
       <Origin />
-      <Journey />
       <Experience />
-      
-      <div id="work">
-        <SelectedWork />
-        <ProjectArchive />
-      </div>
-      
-      <GitHubDashboard />
-      
-      <CapabilityMap />
-      <Lab />
-      <Achievements />
-      <Philosophy />
+
+      {/* Developer Mode Sections */}
+      {role === "developer" && (
+        <>
+          <TerminalSection />
+          <CodeExplorer />
+          <div id="work">
+            <SelectedWork />
+            <ProjectArchive />
+          </div>
+          <GitHubDashboard />
+          <EngineeringPlayground />
+          <CapabilityMap />
+          <Lab />
+          <Achievements />
+        </>
+      )}
+
+      {/* Recruiter Mode Sections */}
+      {role === "recruiter" && (
+        <>
+          <div id="work">
+            <SelectedWork />
+          </div>
+          <Journey />
+          <CapabilityMap />
+          <Achievements />
+        </>
+      )}
+
+      {/* Manager Mode Sections */}
+      {role === "manager" && (
+        <>
+          <PerformanceDashboard />
+          <SystemArchitecture />
+          <HowIThink />
+          <Philosophy />
+          <div id="work">
+            <SelectedWork />
+          </div>
+          <GitHubDashboard />
+        </>
+      )}
+
       <Contact />
       
       <footer className="py-16 bg-background border-t border-border text-center relative z-10">

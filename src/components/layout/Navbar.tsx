@@ -6,6 +6,7 @@ import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { useAppStore } from "@/store";
 import { Search } from "lucide-react";
+import RoleSelector from "@/components/ui/RoleSelector";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -78,6 +79,9 @@ export default function Navbar() {
             <Search className="w-3 h-3 group-hover:text-primary transition-colors" />
             <span className="opacity-70 group-hover:opacity-100 transition-opacity">CMD+K</span>
           </button>
+          
+          <RoleSelector />
+
           <a
             href="#contact"
             className="px-5 py-2 border border-border text-sm font-mono hover:bg-primary hover:text-background transition-colors duration-300 rounded-sm"
@@ -88,9 +92,10 @@ export default function Navbar() {
 
         {/* Mobile menu button */}
         <div className="flex items-center space-x-4 md:hidden z-50">
+          <RoleSelector />
           <button
             onClick={toggleCommandPalette}
-            className="text-secondary hover:text-primary transition-colors"
+            className="text-secondary hover:text-primary transition-colors hidden sm:block"
           >
             <Search className="w-4 h-4" />
           </button>

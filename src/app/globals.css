@@ -60,7 +60,7 @@
 }
 
 @layer base {
-  body {
+  html, body {
     @apply bg-background text-primary font-sans antialiased overflow-x-hidden;
     /* Custom scrollbar */
     scrollbar-width: thin;
