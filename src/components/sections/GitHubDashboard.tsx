@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Github, Star, GitFork, Users, BookOpen, Activity } from "lucide-react";
+import { GitBranch, Star, GitFork, Users, BookOpen, Activity } from "lucide-react";
 
 interface GithubUser {
   login: string;
@@ -57,7 +57,7 @@ export default function GitHubDashboard() {
       <section className="py-24 relative overflow-hidden bg-background border-y border-border/50">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl">
           <div className="animate-pulse flex flex-col items-center justify-center h-64 space-y-4">
-            <Github className="w-12 h-12 text-border" />
+            <GitBranch className="w-12 h-12 text-border" />
             <div className="h-4 w-32 bg-border rounded"></div>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function GitHubDashboard() {
         <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
-              <Github className="w-6 h-6 text-accent" />
+              <GitBranch className="w-6 h-6 text-accent" />
               <h2 className="font-mono text-sm tracking-widest text-accent uppercase">Open Source</h2>
             </div>
             <h3 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 text-primary">
@@ -186,7 +186,7 @@ export default function GitHubDashboard() {
                     <h5 className="font-display font-bold text-primary truncate pr-4 group-hover:text-accent transition-colors">
                       {repo.name}
                     </h5>
-                    <Github className="w-4 h-4 text-secondary group-hover:text-accent shrink-0" />
+                    <GitBranch className="w-4 h-4 text-secondary group-hover:text-accent shrink-0" />
                   </div>
                   
                   <p className="font-sans text-sm text-secondary line-clamp-2 mb-6 flex-grow">
