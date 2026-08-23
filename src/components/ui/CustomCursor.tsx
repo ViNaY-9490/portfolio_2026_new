@@ -2,18 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { usePathname } from "next/navigation";
 
 export default function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [cursorVariant, setCursorVariant] = useState("default");
-  const [isVisible, setIsVisible] = useState(false);
-  const pathname = usePathname();
+  const [isHovering, setIsHovering] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    const timer = setTimeout(() => setIsVisible(true), 0);
+    // Check if device has a fine pointer (mouse)
+    const checkPointer = () => {
+      setIsMobile(!window.matchMedia("(pointer: fine)").matches);
+    };
+    checkPointer();
+    window.addEventListener("resize", checkPointer);
 
     const updateMousePosition = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
@@ -21,22 +22,19 @@ export default function CustomCursor() {
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      // Check for interactive elements
+      // Check if hovering over a clickable element or interactive data-cursor attribute
       if (
-        target.tagName.toLowerCase() === "a" ||
+        window.getComputedStyle(target).cursor === "pointer" ||
         target.tagName.toLowerCase() === "button" ||
+        target.tagName.toLowerCase() === "a" ||
+        target.closest("button") ||
         target.closest("a") ||
-        target.closest("button")
+        target.closest('[data-cursor="interactive"]') ||
+        target.dataset.cursor === "interactive"
       ) {
-        setCursorVariant("interactive");
-      } else if (target.closest("[data-cursor='project']")) {
-        setCursorVariant("project");
-      } else if (target.closest("[data-cursor='experiment']")) {
-        setCursorVariant("experiment");
-      } else if (target.closest("[data-cursor='technology']")) {
-        setCursorVariant("technology");
+        setIsHovering(true);
       } else {
-        setCursorVariant("default");
+        setIsHovering(false);
       }
     };
 
@@ -44,84 +42,45 @@ export default function CustomCursor() {
     window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
-      clearTimeout(timer);
+      window.removeEventListener("resize", checkPointer);
       window.removeEventListener("mousemove", updateMousePosition);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, [pathname]); // Re-bind when pathname changes
+  }, []);
 
-  if (!isVisible) return null;
-
-  const variants = {
-    default: {
-      x: mousePosition.x - 4,
-      y: mousePosition.y - 4,
-      width: 8,
-      height: 8,
-      backgroundColor: "var(--color-primary)",
-      mixBlendMode: "difference" as const,
-    },
-    interactive: {
-      x: mousePosition.x - 24,
-      y: mousePosition.y - 24,
-      width: 48,
-      height: 48,
-      backgroundColor: "transparent",
-      border: "1px solid var(--color-primary)",
-      mixBlendMode: "difference" as const,
-    },
-    project: {
-      x: mousePosition.x + 15,
-      y: mousePosition.y + 15,
-      width: "auto",
-      height: "auto",
-      padding: "8px 16px",
-      borderRadius: "9999px",
-      backgroundColor: "var(--color-primary)",
-      color: "var(--color-background)",
-      mixBlendMode: "normal" as const,
-    },
-    experiment: {
-      x: mousePosition.x + 15,
-      y: mousePosition.y + 15,
-      width: "auto",
-      height: "auto",
-      padding: "8px 16px",
-      borderRadius: "9999px",
-      backgroundColor: "transparent",
-      border: "1px dashed var(--color-primary)",
-      color: "var(--color-primary)",
-      mixBlendMode: "difference" as const,
-    },
-    technology: {
-      x: mousePosition.x + 15,
-      y: mousePosition.y + 15,
-      width: "auto",
-      height: "auto",
-      padding: "8px 16px",
-      borderRadius: "9999px",
-      backgroundColor: "transparent",
-      border: "1px solid var(--color-accent)",
-      color: "var(--color-accent)",
-      mixBlendMode: "screen" as const,
-    },
-  };
+  if (isMobile) return null;
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 rounded-full pointer-events-none z-50 flex items-center justify-center font-mono text-xs font-bold"
-      variants={variants}
-      animate={cursorVariant}
-      transition={{
-        type: "spring",
-        stiffness: 500,
-        damping: 28,
-        mass: 0.5,
-      }}
-    >
-      {cursorVariant === "project" && <span className="whitespace-nowrap">OPEN PROJECT ↗</span>}
-      {cursorVariant === "experiment" && <span className="whitespace-nowrap">RUN EXPERIMENT ↗</span>}
-      {cursorVariant === "technology" && <span className="whitespace-nowrap">EXPLORE ↗</span>}
-    </motion.div>
+    <>
+      <motion.div
+        className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[100] shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+        animate={{
+          x: mousePosition.x - 6,
+          y: mousePosition.y - 6,
+          scale: isHovering ? 2 : 1,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: 800,
+          damping: 20,
+          mass: 0.1,
+        }}
+      />
+      <motion.div
+        className="fixed top-0 left-0 w-12 h-12 border-[1.5px] border-white/40 rounded-full pointer-events-none z-[99]"
+        animate={{
+          x: mousePosition.x - 24,
+          y: mousePosition.y - 24,
+          scale: isHovering ? 1.5 : 1,
+          opacity: isHovering ? 0 : 1,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: 300,
+          damping: 25,
+          mass: 0.4,
+        }}
+      />
+    </>
   );
 }

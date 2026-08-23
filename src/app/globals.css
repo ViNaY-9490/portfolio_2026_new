@@ -5,12 +5,12 @@
   --font-sans: var(--font-inter), "Arial", "Helvetica", sans-serif;
   --font-mono: var(--font-jetbrains-mono), "Courier New", monospace;
 
-  --color-background: #080808;
-  --color-surface: #111111;
-  --color-primary: #F5F5F0;
-  --color-secondary: #9A9A9A;
-  --color-border: #242424;
-  --color-accent: #8B5CF6;
+  --color-background: #050505;
+  --color-surface: #0a0a0a;
+  --color-primary: #ffffff;
+  --color-secondary: #888888;
+  --color-border: #1a1a1a;
+  --color-accent: #ffffff;
 }
 
 @layer base {
@@ -18,10 +18,10 @@
   .mode-default {
     --color-background: #050505;
     --color-surface: #0a0a0a;
-    --color-primary: #f8f8f2;
+    --color-primary: #ffffff;
     --color-secondary: #888888;
-    --color-border: #1a1a1a;
-    --color-accent: #8B5CF6;
+    --color-border: #222222;
+    --color-accent: #ffffff;
   }
 
   /* Mode: Mono */

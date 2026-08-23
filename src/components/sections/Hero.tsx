@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowDownRight, FileText } from "lucide-react";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 export default function Hero() {
   const container = {
@@ -22,7 +23,7 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-[90vh] flex items-center pt-20 pb-12 overflow-hidden">
-      <div className="container mx-auto px-6 md:px-12 max-w-7xl z-10 flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-8">
+      <div className="container mx-auto px-6 md:px-12 max-w-7xl z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-8 mt-8 lg:mt-0">
         
         {/* Left Column: Typography */}
         <motion.div
@@ -35,10 +36,19 @@ export default function Hero() {
             variants={item}
             className="font-display font-medium leading-[0.9] tracking-tight mb-8 flex flex-col"
           >
-            <span className="text-[12vw] sm:text-[80px] md:text-[100px] lg:text-[140px] text-primary tracking-tighter hover:tracking-widest transition-all duration-700 cursor-default select-none">
-              VINAY
+            <span className="text-[54px] sm:text-[80px] md:text-[100px] lg:text-[140px] text-primary tracking-tighter hover:tracking-widest transition-all duration-700 cursor-default select-none flex flex-wrap justify-start overflow-hidden">
+              {"VINAY".split("").map((char, index) => (
+                <motion.span
+                  key={index}
+                  initial={{ opacity: 0, y: 100, rotate: 15 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0 }}
+                  transition={{ duration: 0.8, delay: 0.2 + index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {char}
+                </motion.span>
+              ))}
             </span>
-            <span className="text-[8vw] sm:text-[40px] md:text-[50px] lg:text-[70px] text-secondary ml-1 lg:ml-2 mt-2 leading-[0.95]">
+            <span className="text-5xl sm:text-[40px] md:text-[50px] lg:text-[70px] text-secondary ml-1 lg:ml-2 mt-2 leading-[0.95]">
               KUMAR<br />REDDY
             </span>
           </motion.h1>
@@ -63,25 +73,21 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={item} className="flex flex-wrap items-center gap-4">
-            <a
-              href="#work"
-              className="group flex items-center justify-center space-x-2 bg-primary text-background px-8 py-4 rounded-sm font-medium transition-all duration-300 hover:px-10"
-            >
-              <span>VIEW SELECTED WORK</span>
-              <ArrowDownRight className="w-4 h-4 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform" />
-            </a>
+            <MagneticButton href="#work">
+              <div className="group flex items-center justify-center space-x-2 bg-primary text-background px-8 py-4 rounded-sm font-medium transition-all duration-300 hover:px-10 cursor-none" data-cursor="interactive">
+                <span>VIEW SELECTED WORK</span>
+                <ArrowDownRight className="w-4 h-4 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform" />
+              </div>
+            </MagneticButton>
             
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-center space-x-3 border border-border bg-transparent text-primary px-8 py-4 rounded-sm font-medium hover:border-primary transition-all duration-300 relative overflow-hidden"
-            >
-              <span className="relative z-10">DOWNLOAD RESUME</span>
-              <FileText className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity relative z-10 group-hover:-translate-y-1" />
-              {/* Subtle sweep effect */}
-              <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
-            </a>
+            <MagneticButton href="/resume.pdf">
+              <div className="group flex items-center justify-center space-x-3 border border-border bg-transparent text-primary px-8 py-4 rounded-sm font-medium hover:border-primary transition-all duration-300 relative overflow-hidden cursor-none" data-cursor="interactive">
+                <span className="relative z-10">DOWNLOAD RESUME</span>
+                <FileText className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity relative z-10 group-hover:-translate-y-1" />
+                {/* Subtle sweep effect */}
+                <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+              </div>
+            </MagneticButton>
           </motion.div>
         </motion.div>
 

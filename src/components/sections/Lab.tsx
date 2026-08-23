@@ -43,7 +43,7 @@ export default function Lab() {
                 <div className="w-full h-full bg-accent -translate-x-full group-hover:animate-[scanline_1s_ease-in-out_infinite]" style={{ animationDirection: 'normal', animationName: 'slideRight' }}></div>
               </div>
             </div>
-            <div className="w-16 h-16 border border-accent bg-accent/5 flex flex-col items-center justify-center text-[10px] font-mono text-accent shadow-[0_0_15px_rgba(139,92,246,0.15)] group-hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all">
+            <div className="w-16 h-16 border border-accent bg-accent/5 flex flex-col items-center justify-center text-[10px] font-mono text-accent shadow-[0_0_15px_rgba(255,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all">
               <span>n8n</span>
               <span>NODE</span>
             </div>

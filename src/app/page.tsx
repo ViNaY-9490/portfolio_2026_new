@@ -5,18 +5,22 @@ import Journey from "@/components/sections/Journey";
 import Experience from "@/components/sections/Experience";
 import SelectedWork from "@/components/sections/SelectedWork";
 import ProjectArchive from "@/components/projects/ProjectArchive";
+import GitHubDashboard from "@/components/sections/GitHubDashboard";
 import CapabilityMap from "@/components/sections/CapabilityMap";
 import Lab from "@/components/sections/Lab";
 import Achievements from "@/components/sections/Achievements";
 import Philosophy from "@/components/sections/Philosophy";
 import Contact from "@/components/sections/Contact";
 import InteractiveGridBackground from "@/components/ui/InteractiveGridBackground";
+import ChatBot from "@/components/ui/ChatBot";
+import CustomCursor from "@/components/ui/CustomCursor";
 import { GitBranch, Briefcase, Mail } from "lucide-react";
 
 export default function Home() {
   return (
     <main className="min-h-screen relative selection:bg-accent/30 selection:text-white">
       <InteractiveGridBackground />
+      <CustomCursor />
       <Navbar />
       
       <Hero />
@@ -28,6 +32,8 @@ export default function Home() {
         <SelectedWork />
         <ProjectArchive />
       </div>
+      
+      <GitHubDashboard />
       
       <CapabilityMap />
       <Lab />
@@ -49,19 +55,19 @@ export default function Home() {
 
             <div className="flex space-x-8 font-mono text-xs text-primary pt-6 border-t border-border/50 w-full max-w-sm justify-center">
               <a href="https://github.com/ViNaY-9490" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-2 hover:text-accent transition-colors">
-                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]">
                   <GitBranch className="w-5 h-5" />
                 </div>
                 <span>GitHub</span>
               </a>
               <a href="https://www.linkedin.com/in/n-vinay-kumar-reddy" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-2 hover:text-accent transition-colors">
-                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]">
                   <Briefcase className="w-5 h-5" />
                 </div>
                 <span>LinkedIn</span>
               </a>
               <a href="mailto:mr.vinay9490@gmail.com" className="group flex flex-col items-center gap-2 hover:text-accent transition-colors">
-                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]">
                   <Mail className="w-5 h-5" />
                 </div>
                 <span>Email</span>
@@ -74,6 +80,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <ChatBot />
     </main>
   );
 }

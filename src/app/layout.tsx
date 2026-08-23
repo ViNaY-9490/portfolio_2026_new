@@ -19,14 +19,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VINAY. | Naidu Vinay Kumar Reddy",
-  description: "Portfolio of Vinay Kumar Reddy, an Information Technology engineering student building software across Python, AI, and modern web development.",
-  keywords: ["Vinay Kumar Reddy", "Software Engineer", "Web Developer", "Python", "AI", "Portfolio", "Vishnu Institute of Technology", "Bhimavaram"],
+  title: "Vinay Kumar Reddy | Product Engineer & UI/UX Specialist",
+  description: "Portfolio of Vinay Kumar Reddy, a top 1% Product Engineer specializing in modern web applications, AI integrations, and premium UI/UX experiences.",
+  keywords: ["Vinay Kumar Reddy", "Product Engineer", "UI/UX", "Frontend Developer", "Next.js", "React", "Portfolio", "Software Engineer", "AI"],
   openGraph: {
-    title: "VINAY. | Builder & Engineer",
-    description: "Portfolio of Vinay Kumar Reddy, building software across Python, AI, and modern web development.",
+    title: "Vinay Kumar Reddy | Product Engineer",
+    description: "Building modern, top 1% web experiences and AI integrations.",
     url: "https://vinay-portfolio.com",
-    siteName: "VINAY. Portfolio",
+    siteName: "Vinay Kumar Reddy Portfolio",
     images: [
       {
         url: "https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay.jpeg?raw=true",

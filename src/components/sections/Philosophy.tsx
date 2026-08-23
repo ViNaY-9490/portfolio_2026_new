@@ -20,7 +20,7 @@ export default function Philosophy() {
         style={{ y: yBg }}
         className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full text-center pointer-events-none opacity-[0.03]"
       >
-        <h2 className="font-display text-[15vw] leading-none whitespace-nowrap tracking-tighter">PHILOSOPHY</h2>
+        <h2 className="font-display text-[15vw] md:text-[15vw] leading-[0.8] tracking-tighter">PHILOSOPHY</h2>
       </motion.div>
 
       <div className="container mx-auto px-6 md:px-12 max-w-7xl z-10 relative">
@@ -45,7 +45,7 @@ export default function Philosophy() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative group p-8 border border-border/50 bg-surface/30 hover:bg-surface hover:border-accent/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(139,92,246,0.1)] overflow-hidden"
+              className="relative group p-8 border border-border/50 bg-surface/30 hover:bg-surface hover:border-accent/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(255,255,255,0.05)] overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-full h-[2px] bg-accent -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
               <div className="font-mono text-xs text-accent mb-6 opacity-50 font-bold tracking-widest">0{index + 1}</div>
