@@ -117,7 +117,8 @@ function buildJsonLd() {
       sameAs: [SITE_META.github, SITE_META.linkedin],
       address: {
         "@type": "PostalAddress",
-        addressRegion: "India",
+        addressLocality: "Bhimavaram",
+        addressRegion: "Andhra Pradesh",
         addressCountry: "IN",
       },
       alumniOf: [
@@ -126,7 +127,7 @@ function buildJsonLd() {
           name: "Vishnu Institute of Technology, Bhimavaram",
         },
         {
-          "@type": "CollegeOrUniversity",
+          "@type": "EducationalOrganization",
           name: "SV Polytechnic, Tirupati",
         },
       ],
@@ -173,16 +174,30 @@ function buildJsonLd() {
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
     },
-    // Verified public repositories only — no invented projects
-    ...portfolioData.featuredRepos.map((repo) => ({
-      "@type": "SoftwareSourceCode",
-      name: repo.title,
-      description: repo.tagline,
-      codeRepository: repo.repoUrl,
-      url: repo.liveUrl || repo.repoUrl,
-      programmingLanguage: repo.stack,
-      author: { "@id": personId },
-    })),
+    // Verified public repositories only — programmingLanguage strictly contains languages; tools go in keywords
+    ...portfolioData.featuredRepos.map((repo) => {
+      const REAL_LANGUAGES = new Set([
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Python",
+        "Java",
+        "C",
+      ]);
+      const languages = repo.stack.filter((item) => REAL_LANGUAGES.has(item));
+      const tools = repo.stack.filter((item) => !REAL_LANGUAGES.has(item));
+      return {
+        "@type": "SoftwareSourceCode",
+        name: repo.title,
+        description: repo.tagline,
+        codeRepository: repo.repoUrl,
+        url: repo.liveUrl || repo.repoUrl,
+        ...(languages.length > 0 ? { programmingLanguage: languages } : {}),
+        ...(tools.length > 0 ? { keywords: tools.join(", ") } : {}),
+        author: { "@id": personId },
+      };
+    }),
   ];
 
   // Escape `<` to prevent script-tag breakout

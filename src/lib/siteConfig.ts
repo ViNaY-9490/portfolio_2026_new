@@ -20,10 +20,10 @@ export const SITE_META = {
     "Naidu Vinay Kumar Reddy — Full-Stack Software Engineer in India building Next.js, Python & AI apps. 6th Rank SIH 2026. View projects & download resume.",
   locale: "en_IN",
   location: "Bhimavaram, Andhra Pradesh, India",
-  lastUpdated: "2026-12-19",
+  lastUpdated: "2026-12-19T21:50:00+05:30",
   email: "mr.vinay9490@gmail.com",
   github: "https://github.com/ViNaY-9490",
   linkedin: "https://www.linkedin.com/in/n-vinay-kumar-reddy/",
   portraitUrl:
-    "https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay.jpeg?raw=true",
+    "https://raw.githubusercontent.com/ViNaY-9490/Dom_Assignments/master/vinay.jpeg",
 } as const;
