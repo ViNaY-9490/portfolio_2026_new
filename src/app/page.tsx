@@ -18,6 +18,7 @@ import ChatBot from "@/components/ui/ChatBot";
 import { GitBranch, Briefcase, Mail } from "lucide-react";
 import { useRole } from "@/context/RoleContext";
 
+import { FEATURE_FLAGS } from "@/config/features";
 import TerminalSection from "@/components/sections/TerminalSection";
 import CodeExplorer from "@/components/sections/CodeExplorer";
 import PerformanceDashboard from "@/components/sections/PerformanceDashboard";
@@ -49,7 +50,7 @@ export default function Home() {
             <ProjectArchive />
           </div>
           <GitHubDashboard />
-          <EngineeringPlayground />
+          {FEATURE_FLAGS.SHOW_ENGINEERING_SANDBOX && <EngineeringPlayground />}
           <CapabilityMap />
           <Lab />
           <Achievements />
