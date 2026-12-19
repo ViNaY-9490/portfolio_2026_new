@@ -67,7 +67,7 @@ export const portfolioData = {
     }
   ],
   experience: [
-    // TODO: confirm exact Thoughtworks program name (existing repo says "PATH APPRENTICESHIP (6 MONTHS)"; verify vs. "STEP — Software Technology Excellence Program, Full-Stack track") and exact start/end months.
+    // TODO: confirm exact Thoughtworks program name (existing repo says "PATH APPRENTICESHIP (6 MONTHS)"; prompt mentions "STEP — Software Technology Excellence Program, Full-Stack track") and exact start/end months.
     {
       year: "2026",
       role: "PATH APPRENTICESHIP (6 MONTHS)",
@@ -241,6 +241,74 @@ export const portfolioData = {
     }
   ],
   // TODO: confirm LinkedIn About / Certifications / additional Experience / individual project demo & repo URLs (no LinkedIn text was supplied).
+  // Verified public GitHub repositories used across modes, GitHub section, and Code Explorer.
+  featuredRepos: [
+    {
+      id: "skill-sync",
+      repoName: "SKILL_SYNC",
+      title: "SkillSync",
+      tagline: "AI-powered academia-industry skill intelligence platform.",
+      problem: "Academic curricula often lag behind rapidly shifting industry skill requirements, leaving students unsure which skills to prioritize.",
+      solution: "Architected a monorepo platform (`apps/`, `packages/`, `docker-compose.yml`) focused on academia-industry skill intelligence for Internal SIH 2026.",
+      outcome: "6th Rank, Internal Smart India Hackathon (SIH), Vishnu Institute of Technology, Bhimavaram (2026).",
+      stack: ["TypeScript", "Docker", "Monorepo"],
+      repoUrl: "https://github.com/ViNaY-9490/SKILL_SYNC",
+      liveUrl: "",
+      category: "Hackathon"
+    },
+    {
+      id: "build-club",
+      repoName: "Build_Club",
+      title: "Build Club VIT",
+      tagline: "Full-stack web platform for the campus builder community.",
+      problem: "Campus builder communities need a unified digital home for showcasing projects, onboarding members, and managing events.",
+      solution: "Built a Next.js + Supabase platform with GSAP, Lenis, Three.js, Motion, and Zod validation.",
+      outcome: "Shipped as an actively maintained public repository.",
+      stack: ["Next.js", "TypeScript", "Supabase", "Three.js", "GSAP"],
+      repoUrl: "https://github.com/ViNaY-9490/Build_Club",
+      liveUrl: "",
+      category: "Community"
+    },
+    {
+      id: "lixorv",
+      repoName: "Lixorv",
+      title: "LIXORV",
+      tagline: "Lightweight standalone web prototype (HTML).",
+      problem: "Needed a fast, zero-build web presence exploring minimal frontend delivery.",
+      solution: "Delivered as a single-file `index.html` web application. // TODO: confirm full product description.",
+      outcome: "Published directly on GitHub as a clean static web build.",
+      stack: ["HTML", "CSS", "JavaScript"],
+      repoUrl: "https://github.com/ViNaY-9490/Lixorv",
+      liveUrl: "",
+      category: "Shipped Web"
+    },
+    {
+      id: "livepulse",
+      repoName: "LivePulse",
+      title: "LivePulse",
+      tagline: "React live-streaming web app built during the Thoughtworks program.",
+      problem: "Practicing responsive React UI composition for real-time streaming workflows.",
+      solution: "Built with JavaScript and React as a hands-on engineering project during Thoughtworks training.",
+      outcome: "Live demo deployed on Vercel.",
+      stack: ["React", "JavaScript", "Vercel"],
+      repoUrl: "https://github.com/ViNaY-9490/LivePulse",
+      liveUrl: "https://the-live-pulse.vercel.app",
+      category: "Shipped Web"
+    },
+    {
+      id: "college-website",
+      repoName: "college-website",
+      title: "E-Cell VITB Platform",
+      tagline: "Official redesigned full-stack web platform for E-Cell VITB.",
+      problem: "Entrepreneurship Cell of Vishnu Institute of Technology needed a production-grade digital platform.",
+      solution: "Rebuilt from the ground up using Next.js and MongoDB Atlas with verified branding and configurable schemas.",
+      outcome: "Full-stack repository published publicly for E-Cell VITB.",
+      stack: ["Next.js", "TypeScript", "MongoDB Atlas"],
+      repoUrl: "https://github.com/ViNaY-9490/college-website",
+      liveUrl: "",
+      category: "Shipped Web"
+    }
+  ],
   uiFlags: {
     showCaseStudySoon: false,
     showEasterEggHint: false
