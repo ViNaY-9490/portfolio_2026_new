@@ -74,7 +74,7 @@ export default function ChatBot() {
                     return newArr;
                   });
                 }
-              } catch (e) {
+              } catch {
                 // Ignore parse errors for incomplete JSON
               }
             }

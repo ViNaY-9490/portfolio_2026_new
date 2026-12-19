@@ -54,14 +54,6 @@ export const metadata: Metadata = {
       "B.Tech IT student and Thoughtworks apprentice building in Python, React, Next.js, AI, and automation.",
     url: CANONICAL_URL,
     siteName: "Vinay Kumar Reddy Portfolio",
-    images: [
-      {
-        url: "https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay.jpeg?raw=true",
-        width: 1200,
-        height: 630,
-        alt: "Vinay Kumar Reddy portrait",
-      },
-    ],
     locale: "en_IN",
     type: "website",
   },
@@ -70,9 +62,6 @@ export const metadata: Metadata = {
     title: "VINAY. | Software Engineer",
     description:
       "Portfolio of Vinay Kumar Reddy, exploring AI, Python, full-stack web development, and automation.",
-    images: [
-      "https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay.jpeg?raw=true",
-    ],
   },
 };
 
@@ -111,6 +100,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
+        <link rel="preconnect" href="https://avatars.githubusercontent.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

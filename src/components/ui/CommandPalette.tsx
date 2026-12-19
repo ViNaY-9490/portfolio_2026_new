@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "@/store";
-import { useKeyPressEvent } from "react-use";
 import { useRouter } from "next/navigation";
 import { Search, Monitor, Code, FileText, Mail, Home } from "lucide-react";
 
@@ -13,21 +12,19 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
-  // Toggle command palette on Cmd+K or Ctrl+K
+  // Toggle command palette on Cmd+K / Ctrl+K and close on Escape
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setCommandPaletteOpen(!commandPaletteOpen);
+      } else if (e.key === "Escape" && commandPaletteOpen) {
+        setCommandPaletteOpen(false);
       }
     };
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
   }, [commandPaletteOpen, setCommandPaletteOpen]);
-
-  useKeyPressEvent("Escape", () => {
-    if (commandPaletteOpen) setCommandPaletteOpen(false);
-  });
 
   useEffect(() => {
     if (commandPaletteOpen && inputRef.current) {

@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   GitBranch,
   Star,
@@ -81,14 +82,19 @@ function formatShortDate(iso: string): string {
   });
 }
 
-export default function GitHubDashboard() {
-  const [data, setData] = useState<DashboardPayload | null>(null);
+export default function GitHubDashboard({
+  initialData,
+}: {
+  initialData?: DashboardPayload | null;
+}) {
+  const [data, setData] = useState<DashboardPayload | null>(initialData ?? null);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialData);
   const [filter, setFilter] = useState<FilterKey>("Featured");
   const heatmapScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (initialData) return;
     let active = true;
     fetch("/api/github")
       .then(async (res) => {
@@ -107,7 +113,7 @@ export default function GitHubDashboard() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialData]);
 
   // Scroll contribution heatmap to latest weeks on mobile
   useEffect(() => {
@@ -218,20 +224,18 @@ export default function GitHubDashboard() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             {/* Profile Card — zero dead space */}
-            <motion.aside
+            <m.aside
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="lg:col-span-1 border border-border bg-surface/50 backdrop-blur-sm p-6 sm:p-7 rounded-2xl flex flex-col gap-6 hover:border-accent/40 transition-colors"
             >
               <div className="flex items-center gap-4">
-                <img
+                <Image
                   src={data.user.avatar_url}
                   alt={data.user.name}
                   width={72}
                   height={72}
-                  loading="lazy"
-                  decoding="async"
                   className="w-[72px] h-[72px] rounded-full border border-border shrink-0"
                 />
                 <div className="min-w-0">
@@ -373,12 +377,12 @@ export default function GitHubDashboard() {
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" /> Email
                 </a>
               </div>
-            </motion.aside>
+            </m.aside>
 
             {/* Right column: Heatmap + Filterable Pinned/Repo Cards */}
             <div className="lg:col-span-2 flex flex-col gap-6 min-w-0">
               {/* Contribution Heatmap */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -456,7 +460,7 @@ export default function GitHubDashboard() {
                     </a>
                   </div>
                 )}
-              </motion.div>
+              </m.div>
 
               {/* Filter Chips */}
               <div className="flex flex-wrap items-center gap-2">
@@ -485,7 +489,7 @@ export default function GitHubDashboard() {
               {/* Repo Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {visibleRepos.map((repo) => (
-                  <motion.article
+                  <m.article
                     key={repo.id}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -557,7 +561,7 @@ export default function GitHubDashboard() {
                         <span className="opacity-75">{formatShortDate(repo.pushed_at)}</span>
                       </div>
                     </div>
-                  </motion.article>
+                  </m.article>
                 ))}
               </div>
             </div>

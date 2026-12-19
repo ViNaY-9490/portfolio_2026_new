@@ -7,7 +7,7 @@ import {
   useEffect,
   useState,
 } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 
 const SESSION_KEY = "vinay-portfolio-preloaded-v1";
 const MIN_DURATION_MS = 1050;
@@ -143,7 +143,7 @@ export function PreloaderProvider({
     <PreloaderContext.Provider value={{ ready }}>
       <AnimatePresence>
         {showOverlay && (
-          <motion.div
+          <m.div
             key="site-preloader"
             role="status"
             aria-live="polite"
@@ -169,7 +169,7 @@ export function PreloaderProvider({
             </div>
 
             <div className="overflow-hidden">
-              <motion.p
+              <m.p
                 initial={reduced ? { opacity: 0 } : { y: "100%", opacity: 0 }}
                 animate={reduced ? { opacity: 1 } : { y: 0, opacity: 1 }}
                 transition={{
@@ -179,7 +179,7 @@ export function PreloaderProvider({
                 className="font-display text-[clamp(3.25rem,12vw,9rem)] font-bold leading-[0.9] tracking-tighter text-primary"
               >
                 VINAY<span className="text-accent">.</span>
-              </motion.p>
+              </m.p>
             </div>
 
             <div className="space-y-3">
@@ -194,7 +194,7 @@ export function PreloaderProvider({
                 <span>Loading</span>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       {children}

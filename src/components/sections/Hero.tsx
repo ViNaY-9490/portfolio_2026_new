@@ -1,89 +1,56 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { m } from "framer-motion";
 import { ArrowDownRight, FileText, GitBranch, Briefcase, Mail, Trophy } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { usePreloaderReady } from "@/components/ui/Preloader";
 import { portfolioData } from "@/data/portfolio";
 
 export default function Hero() {
-  const ready = usePreloaderReady();
   const topHighlight = portfolioData.highlights[0];
 
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.08,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 24, clipPath: "inset(100% 0 0 0)" },
-    show: {
-      opacity: 1,
-      y: 0,
-      clipPath: "inset(0% 0 0 0)",
-      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
-    },
-  };
+  // Transform-only micro-settle — text is immediately visible (opacity: 1) in SSR HTML for optimal LCP
+  const settle = (delay = 0) => ({
+    initial: { y: 12 },
+    animate: { y: 0 },
+    transition: { duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] as const },
+  });
 
   return (
     <section className="relative min-h-[90vh] flex items-center pt-24 pb-14 overflow-x-clip">
       <div className="container mx-auto px-6 md:px-12 max-w-7xl z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-8 mt-6 lg:mt-0">
         {/* Left Column: Typography */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate={ready ? "show" : "hidden"}
-          className="w-full lg:w-3/5 flex flex-col justify-center relative z-20"
-        >
-          <motion.h1
-            variants={item}
+        <div className="w-full lg:w-3/5 flex flex-col justify-center relative z-20">
+          <m.h1
+            {...settle(0)}
             className="font-display font-medium leading-[0.9] tracking-tight mb-8 flex flex-col"
           >
-            <span className="text-[52px] sm:text-[80px] md:text-[100px] lg:text-[136px] text-primary tracking-tighter select-none flex flex-wrap justify-start overflow-hidden">
-              {"VINAY".split("").map((char, index) => (
-                <motion.span
-                  key={index}
-                  initial={{ opacity: 0, y: 80, rotate: 10 }}
-                  animate={ready ? { opacity: 1, y: 0, rotate: 0 } : { opacity: 0, y: 80, rotate: 10 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: 0.08 + index * 0.06,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                >
-                  {char}
-                </motion.span>
-              ))}
+            <span className="text-[52px] sm:text-[80px] md:text-[100px] lg:text-[136px] text-primary tracking-tighter select-none flex flex-wrap justify-start">
+              VINAY
             </span>
             <span className="text-4xl sm:text-[44px] md:text-[54px] lg:text-[70px] text-secondary ml-0.5 lg:ml-2 mt-2 leading-[0.95]">
               KUMAR
               <br />
               REDDY
             </span>
-          </motion.h1>
+          </m.h1>
 
-          <motion.h2
-            variants={item}
+          <m.h2
+            {...settle(0.05)}
             className="text-base sm:text-lg md:text-xl font-mono tracking-widest text-accent mb-5"
           >
             EARLY-CAREER FULL-STACK ENGINEER · INDIA
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
-            variants={item}
+          <m.p
+            {...settle(0.08)}
             className="text-base md:text-lg text-primary/75 max-w-xl mb-7 font-sans font-light leading-relaxed"
           >
             B.Tech IT student at Vishnu Institute of Technology, building software across Python, web development, AI, automation, and real-world product engineering.
-          </motion.p>
+          </m.p>
 
-          <motion.div
-            variants={item}
+          <m.div
+            {...settle(0.1)}
             className="mb-8 flex flex-col sm:flex-row sm:items-stretch gap-4 sm:gap-8"
           >
             <div className="border-l-2 border-accent pl-4 flex flex-col justify-center">
@@ -109,9 +76,9 @@ export default function Hero() {
                 </p>
               </a>
             )}
-          </motion.div>
+          </m.div>
 
-          <motion.div variants={item} className="flex flex-wrap items-center gap-3 sm:gap-4">
+          <m.div {...settle(0.12)} className="flex flex-wrap items-center gap-3 sm:gap-4">
             <MagneticButton href="#work">
               <div
                 className="group flex items-center justify-center space-x-2 bg-primary text-background px-6 sm:px-8 min-h-[48px] rounded-sm font-mono text-xs sm:text-sm font-medium transition-all duration-300 hover:bg-primary/90"
@@ -132,11 +99,11 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
               </div>
             </MagneticButton>
-          </motion.div>
+          </m.div>
 
           {/* Recruiter one-click links above the fold */}
-          <motion.div
-            variants={item}
+          <m.div
+            {...settle(0.14)}
             className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-secondary"
           >
             <a
@@ -164,15 +131,15 @@ export default function Hero() {
               <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
               <span>LinkedIn</span>
             </a>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </div>
 
-        {/* Right Column: Interactive Portrait */}
-        <motion.div
+        {/* Right Column: Interactive Portrait (next/image with priority for LCP) */}
+        <m.div
           className="w-full lg:w-2/5 flex justify-center lg:justify-end relative mt-4 lg:mt-0"
-          initial={{ opacity: 0, x: 20 }}
-          animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-          transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
           <div
             className="relative group w-[260px] h-[325px] sm:w-[280px] sm:h-[340px] md:w-[320px] md:h-[400px]"
@@ -183,14 +150,13 @@ export default function Hero() {
 
             {/* Image Container */}
             <div className="absolute inset-0 overflow-hidden bg-surface border border-border transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-              <img
+              <Image
                 src="https://github.com/ViNaY-9490/Dom_Assignments/blob/master/vinay.jpeg?raw=true"
                 alt="Portrait of Naidu Vinay Kumar Reddy"
-                width={320}
-                height={400}
-                fetchPriority="high"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover grayscale mix-blend-luminosity opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-out"
+                fill
+                priority
+                sizes="(max-width: 640px) 260px, (max-width: 768px) 280px, 320px"
+                className="object-cover grayscale mix-blend-luminosity opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-out"
               />
 
               {/* Grain / Noise (inline SVG — zero external network failure) */}
@@ -232,7 +198,7 @@ export default function Hero() {
               MODE / BUILD — YEAR / 2026
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
