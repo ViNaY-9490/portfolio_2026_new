@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const alt = "Vinay Kumar Reddy — Early-Career Full-Stack Software Engineer";
 export const size = { width: 1200, height: 630 };
@@ -72,7 +73,7 @@ export default async function Image() {
           }}
         >
           <span>github.com/ViNaY-9490</span>
-          <span style={{ color: "#FFFFFF" }}>vinayfolio.vercel.app</span>
+          <span style={{ color: "#FFFFFF" }}>{new URL(SITE_URL).host}</span>
         </div>
       </div>
     ),

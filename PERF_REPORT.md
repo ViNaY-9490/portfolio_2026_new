@@ -95,7 +95,7 @@ ANALYZE=true npm run build
 - `GET /` → `200`, `strict-transport-security: max-age=63072000; includeSubDomains; preload`, `x-content-type-options: nosniff`, `x-frame-options: DENY`, `referrer-policy: strict-origin-when-cross-origin`, `x-powered-by: null`
 - `<title>`: `Vinay | Full-Stack Software Engineer` (36 chars)
 - `<meta name="description">`: 151 chars (value prop + CTA)
-- `<link rel="canonical">`: `https://vinayfolio.vercel.app` (single, driven by `NEXT_PUBLIC_SITE_URL`)
+- `<link rel="canonical">`: `https://portfolio-2026-new.amplify.app` (single, driven by `NEXT_PUBLIC_SITE_URL`)
 - `<h1>` count: **`1`** (real SSR text with name + sr-only role/handle)
 - `JSON-LD`: **Valid JSON** (`@graph` with `8` items: `Person`, `WebSite`, `ProfilePage`, + `5` verified `SoftwareSourceCode` entries — `SkillSync`, `Build Club VIT`, `LIXORV`, `LivePulse`, `E-Cell VITB Platform`; `<` escaped as `\u003c`)
 - `/sitemap.xml` → `200 application/xml`

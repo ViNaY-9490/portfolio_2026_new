@@ -1,13 +1,13 @@
 /**
  * Single canonical production URL resolver.
- * Never defaults to localhost; override via NEXT_PUBLIC_SITE_URL in Vercel/env.
+ * Never defaults to localhost; override via NEXT_PUBLIC_SITE_URL in AWS Amplify/env.
  */
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 export const SITE_URL =
   rawUrl && rawUrl.startsWith("http")
     ? rawUrl.replace(/\/+$/, "")
-    : "https://vinayfolio.vercel.app";
+    : "https://portfolio-2026-new.amplify.app";
 
 export const SITE_META = {
   name: "Vinay Kumar Reddy",
