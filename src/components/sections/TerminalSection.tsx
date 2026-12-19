@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Terminal as TerminalIcon } from "lucide-react";
 import { motion } from "framer-motion";
-import { portfolioData } from "@/data/portfolio";
 
 export default function TerminalSection() {
   const [input, setInput] = useState("");
@@ -12,7 +11,7 @@ export default function TerminalSection() {
       command: "",
       response: (
         <span className="text-secondary">
-          Welcome to Vinay's Terminal. Type <span className="text-accent font-bold">help</span> to see available commands.
+          Welcome to Vinay&apos;s Terminal. Type <span className="text-accent font-bold">help</span> to see available commands.
         </span>
       )
     }

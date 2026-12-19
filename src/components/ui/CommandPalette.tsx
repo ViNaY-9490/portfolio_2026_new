@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "@/store";
 import { useKeyPressEvent } from "react-use";
@@ -9,6 +9,7 @@ import { Search, Monitor, Code, FileText, Mail, Home } from "lucide-react";
 
 export default function CommandPalette() {
   const { commandPaletteOpen, setCommandPaletteOpen, setVisualMode } = useAppStore();
+  const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -30,6 +31,7 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (commandPaletteOpen && inputRef.current) {
+      setQuery("");
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [commandPaletteOpen]);
@@ -53,10 +55,19 @@ export default function CommandPalette() {
     { name: "Mode: Default", icon: <Monitor className="w-4 h-4" />, action: () => setVisualMode("default") },
   ];
 
+  const filteredCommands = commands.filter((cmd) =>
+    cmd.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+
   return (
     <AnimatePresence>
       {commandPaletteOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-[20vh]">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command Palette"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[20vh] px-4"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -78,6 +89,9 @@ export default function CommandPalette() {
               <Search className="w-4 h-4 text-secondary mr-3" />
               <input
                 ref={inputRef}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Filter commands"
                 className="w-full bg-transparent py-4 outline-none font-mono text-sm text-primary placeholder:text-secondary/50"
                 placeholder="Type a command or search..."
               />
@@ -91,21 +105,28 @@ export default function CommandPalette() {
                 Actions
               </div>
               <ul className="px-2 pb-2">
-                {commands.map((cmd, idx) => (
-                  <li key={idx}>
-                    <button
-                      onClick={() => handleAction(cmd.action)}
-                      className="w-full flex items-center px-4 py-3 text-left hover:bg-primary/10 rounded-sm group transition-colors"
-                    >
-                      <div className="text-secondary group-hover:text-primary transition-colors mr-3">
-                        {cmd.icon}
-                      </div>
-                      <span className="font-mono text-sm text-secondary group-hover:text-primary transition-colors">
-                        {cmd.name}
-                      </span>
-                    </button>
+                {filteredCommands.length === 0 ? (
+                  <li className="px-4 py-6 font-mono text-xs text-secondary text-center">
+                    No commands match &ldquo;{query}&rdquo;.
                   </li>
-                ))}
+                ) : (
+                  filteredCommands.map((cmd, idx) => (
+                    <li key={idx}>
+                      <button
+                        type="button"
+                        onClick={() => handleAction(cmd.action)}
+                        className="w-full flex items-center px-4 py-3 text-left hover:bg-primary/10 rounded-sm group transition-colors"
+                      >
+                        <div className="text-secondary group-hover:text-primary transition-colors mr-3">
+                          {cmd.icon}
+                        </div>
+                        <span className="font-mono text-sm text-secondary group-hover:text-primary transition-colors">
+                          {cmd.name}
+                        </span>
+                      </button>
+                    </li>
+                  ))
+                )}
               </ul>
             </div>
           </motion.div>

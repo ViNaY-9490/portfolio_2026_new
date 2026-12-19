@@ -74,7 +74,7 @@ export default function PerformanceDashboard() {
           </div>
           
           <div className="flex flex-wrap justify-center gap-8">
-            {metrics.map((metric, idx) => (
+            {metrics.map((metric) => (
               <div key={metric.label} className="flex flex-col items-center">
                 <div className="relative w-20 h-20 mb-3 flex items-center justify-center">
                   <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">

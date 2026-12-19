@@ -35,15 +35,19 @@ export default function GitHubDashboard() {
     const fetchGithubData = async () => {
       try {
         const userRes = await fetch("https://api.github.com/users/ViNaY-9490");
-        const userData = await userRes.json();
-        
         const reposRes = await fetch("https://api.github.com/users/ViNaY-9490/repos?sort=updated&per_page=6");
+        if (!userRes.ok || !reposRes.ok) {
+          setUser(null);
+          setRepos([]);
+          return;
+        }
+        const userData = await userRes.json();
         const reposData = await reposRes.json();
-        
         setUser(userData);
         setRepos(Array.isArray(reposData) ? reposData : []);
-      } catch (error) {
-        console.error("Error fetching GitHub data:", error);
+      } catch {
+        setUser(null);
+        setRepos([]);
       } finally {
         setLoading(false);
       }
@@ -83,11 +87,11 @@ export default function GitHubDashboard() {
               Real-time insights into my GitHub activity, contributions, and latest repositories.
             </p>
           </div>
-          <a 
-            href={user?.html_url} 
-            target="_blank" 
+          <a
+            href={user?.html_url || "https://github.com/ViNaY-9490"}
+            target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary border border-border px-6 py-3 rounded-full hover:border-accent hover:bg-accent/10 transition-all duration-300"
+            className="group flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary border border-border px-6 min-h-[44px] rounded-full hover:border-accent hover:bg-accent/10 transition-all duration-300"
           >
             <span>View GitHub</span>
             <Activity className="w-4 h-4 group-hover:text-accent transition-colors" />
@@ -107,9 +111,13 @@ export default function GitHubDashboard() {
                 <div className="flex items-center gap-6 mb-8">
                   <div className="relative">
                     <div className="absolute -inset-1 bg-gradient-to-r from-accent to-secondary rounded-full blur opacity-25"></div>
-                    <img 
-                      src={user.avatar_url} 
-                      alt={user.name || user.login} 
+                    <img
+                      src={user.avatar_url}
+                      alt={user.name || user.login}
+                      width={80}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
                       className="relative w-20 h-20 rounded-full border border-border"
                     />
                   </div>
@@ -157,9 +165,13 @@ export default function GitHubDashboard() {
               </h4>
               <div className="w-full overflow-x-auto pb-4">
                 <div className="min-w-[750px]">
-                  <img 
-                    src={`https://ghchart.rshah.org/FFFFFF/ViNaY-9490`} 
-                    alt="GitHub Contributions Graph" 
+                  <img
+                    src={`https://ghchart.rshah.org/FFFFFF/ViNaY-9490`}
+                    alt="GitHub Contributions Graph for ViNaY-9490"
+                    width={750}
+                    height={128}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto opacity-80 hover:opacity-100 transition-opacity filter grayscale hover:grayscale-0 contrast-125 mix-blend-screen"
                   />
                 </div>

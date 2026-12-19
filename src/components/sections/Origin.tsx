@@ -32,7 +32,7 @@ export default function Origin() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-3xl md:text-5xl font-display font-medium leading-snug mb-12 text-primary"
             >
-              "I build software by turning curiosity into working systems."
+              &ldquo;I build software by turning curiosity into working systems.&rdquo;
             </motion.h3>
 
             <div className="space-y-8 font-sans font-light text-lg md:text-xl text-secondary leading-relaxed">
@@ -47,6 +47,20 @@ export default function Origin() {
                   {paragraph}
                 </motion.p>
               ))}
+              {portfolioData.highlights[0] && (
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.5, delay: 0.45 }}
+                  className="border-l-2 border-accent pl-4 font-mono text-xs sm:text-sm text-primary/90 tracking-wide"
+                >
+                  Recent milestone: {portfolioData.highlights[0].rank},{" "}
+                  {portfolioData.highlights[0].title},{" "}
+                  {portfolioData.highlights[0].organization},{" "}
+                  {portfolioData.highlights[0].year}.
+                </motion.p>
+              )}
             </div>
 
           </div>

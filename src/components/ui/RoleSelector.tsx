@@ -3,11 +3,30 @@
 import { useRole } from "@/context/RoleContext";
 import { Briefcase, Code, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function RoleSelector() {
   const { role, setRole } = useRole();
   const [isOpen, setIsOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("mousedown", onOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
 
   const roles = [
     { id: "developer", label: "Developer Mode", icon: Code },
@@ -19,14 +38,19 @@ export default function RoleSelector() {
   const CurrentIcon = currentRole.icon;
 
   return (
-    <div className="relative z-50">
+    <div ref={rootRef} className="relative z-50">
       <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        aria-label={`Viewing mode: ${currentRole.label}`}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-background/50 backdrop-blur hover:border-accent/50 transition-colors"
+        className="flex items-center gap-2 px-3 min-h-[40px] rounded-full border border-border bg-background/50 backdrop-blur hover:border-accent/50 transition-colors"
         data-cursor="interactive"
       >
-        <CurrentIcon className="w-4 h-4 text-accent" />
-        <span className="text-xs font-mono">{currentRole.label}</span>
+        <CurrentIcon className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+        <span className="text-xs font-mono hidden sm:inline">{currentRole.label}</span>
+        <span className="text-[11px] font-mono sm:hidden uppercase">{currentRole.id}</span>
       </button>
 
       <AnimatePresence>

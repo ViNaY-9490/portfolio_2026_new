@@ -67,6 +67,7 @@ export const portfolioData = {
     }
   ],
   experience: [
+    // TODO: confirm exact Thoughtworks program name (existing repo says "PATH APPRENTICESHIP (6 MONTHS)"; verify vs. "STEP — Software Technology Excellence Program, Full-Stack track") and exact start/end months.
     {
       year: "2026",
       role: "PATH APPRENTICESHIP (6 MONTHS)",
@@ -226,6 +227,23 @@ export const portfolioData = {
     ssc: "556 / 600",
     polycet: "2970 Rank",
     ecet: "344 Rank"
+  },
+  highlights: [
+    {
+      id: "sih-2026",
+      rank: "6th Rank",
+      title: "Internal Smart India Hackathon (SIH)",
+      organization: "Vishnu Institute of Technology, Bhimavaram",
+      year: "2026",
+      projectName: "SkillSync",
+      projectSummary: "AI-powered academia-industry skill intelligence platform.",
+      repoUrl: "https://github.com/ViNaY-9490/SKILL_SYNC"
+    }
+  ],
+  // TODO: confirm LinkedIn About / Certifications / additional Experience / individual project demo & repo URLs (no LinkedIn text was supplied).
+  uiFlags: {
+    showCaseStudySoon: false,
+    showEasterEggHint: false
   },
   philosophy: [
     "I learn by building.",

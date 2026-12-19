@@ -99,12 +99,14 @@ export default function Contact() {
           
         </div>
         
-        {/* Hidden easter egg hint */}
-        <div className="absolute bottom-8 right-12 opacity-5 font-mono text-[10px] pointer-events-none select-none text-right">
-          <p>Type &apos;hello&apos;</p>
-          <p>Press &apos;V&apos;</p>
-          <p>Cmd+K: &apos;VINOVA&apos;</p>
-        </div>
+        {/* Hidden easter egg hint (toggle portfolioData.uiFlags.showEasterEggHint to restore) */}
+        {portfolioData.uiFlags.showEasterEggHint && (
+          <div className="absolute bottom-8 right-12 opacity-5 font-mono text-[10px] pointer-events-none select-none text-right">
+            <p>Type &apos;hello&apos;</p>
+            <p>Press &apos;V&apos;</p>
+            <p>Cmd+K: &apos;VINOVA&apos;</p>
+          </div>
+        )}
       </div>
     </section>
   );

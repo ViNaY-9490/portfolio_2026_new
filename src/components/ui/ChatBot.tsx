@@ -118,6 +118,8 @@ export default function ChatBot() {
                 <h3 className="font-mono text-sm font-bold tracking-widest text-primary">VINAY CHAT BOT</h3>
               </div>
               <button
+                type="button"
+                aria-label="Close chat assistant"
                 onClick={() => setIsOpen(false)}
                 className="text-secondary hover:text-accent transition-colors"
               >
@@ -130,7 +132,7 @@ export default function ChatBot() {
               {messages.length === 0 && (
                 <div className="text-center flex flex-col items-center justify-center h-full text-secondary font-mono text-xs opacity-70">
                   <Bot className="w-8 h-8 mb-3 text-accent opacity-80 shadow-[0_0_15px_rgba(255,255,255,0.3)] rounded-full" />
-                  <p>Ask me anything about Vinay's</p>
+                  <p>Ask me anything about Vinay&apos;s</p>
                   <p>experience, skills, or projects.</p>
                 </div>
               )}

@@ -9,9 +9,11 @@ export default function CustomCursor() {
   const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
-    // Check if device has a fine pointer (mouse)
+    // Check if device has a fine pointer (mouse) and reduced motion is off
     const checkPointer = () => {
-      setIsMobile(!window.matchMedia("(pointer: fine)").matches);
+      const fine = window.matchMedia("(pointer: fine)").matches;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setIsMobile(!fine || reduced);
     };
     checkPointer();
     window.addEventListener("resize", checkPointer);

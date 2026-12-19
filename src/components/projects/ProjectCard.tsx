@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, GitBranch, ExternalLink, FileText } from "lucide-react";
+import { GitBranch, ExternalLink, FileText } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
 import ProjectVisual from "./ProjectVisual";
 
 type ProjectType = {
@@ -89,10 +90,15 @@ export default function ProjectCard({ project, index }: { project: ProjectType; 
                 <span>GITHUB</span>
               </a>
             )}
-            <button className="group flex items-center space-x-2 font-mono text-xs font-bold text-secondary hover:text-primary transition-all duration-300 px-4 py-2">
-              <FileText className="w-3.5 h-3.5" />
-              <span>CASE STUDY <span className="opacity-50 text-[10px] ml-1">[SOON]</span></span>
-            </button>
+            {portfolioData.uiFlags.showCaseStudySoon && (
+              <button
+                type="button"
+                className="group flex items-center space-x-2 font-mono text-xs font-bold text-secondary hover:text-primary transition-all duration-300 px-4 py-2"
+              >
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>CASE STUDY <span className="opacity-50 text-[10px] ml-1">[SOON]</span></span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -104,8 +110,8 @@ export default function ProjectCard({ project, index }: { project: ProjectType; 
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div 
-            className="aspect-[4/3] bg-surface border border-border relative overflow-hidden flex items-center justify-center cursor-none group/visual"
+          <div
+            className="aspect-[4/3] bg-surface border border-border relative overflow-hidden flex items-center justify-center group/visual"
             data-cursor="project"
           >
             {/* Background texture (Parallax layer 1) */}

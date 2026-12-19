@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2, FileJson, FileCode2, Terminal as TerminalIcon } from "lucide-react";
+import { Code2, FileJson, FileCode2 } from "lucide-react";
 
 const files = [
   {

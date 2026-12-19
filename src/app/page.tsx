@@ -15,7 +15,6 @@ import Philosophy from "@/components/sections/Philosophy";
 import Contact from "@/components/sections/Contact";
 import InteractiveGridBackground from "@/components/ui/InteractiveGridBackground";
 import ChatBot from "@/components/ui/ChatBot";
-import CustomCursor from "@/components/ui/CustomCursor";
 import { GitBranch, Briefcase, Mail } from "lucide-react";
 import { useRole } from "@/context/RoleContext";
 
@@ -30,7 +29,7 @@ export default function Home() {
   const { role } = useRole();
 
   return (
-    <main className="min-h-screen relative selection:bg-accent/30 selection:text-white">
+    <main id="main-content" tabIndex={-1} className="min-h-screen relative selection:bg-accent/30 selection:text-white focus:outline-none">
       <InteractiveGridBackground />
       <Navbar />
       
