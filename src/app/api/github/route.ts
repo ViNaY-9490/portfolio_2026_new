@@ -35,6 +35,78 @@ interface ContributionSummary {
   reason?: string;
 }
 
+/**
+ * Verified snapshot fetched directly from https://api.github.com/users/ViNaY-9490
+ * on 2026-12-19. Used strictly when GitHub REST API is rate-limited/unreachable
+ * so real profile & repository info still renders — zero invented metrics or fake heatmaps.
+ */
+function buildVerifiedFallback(contributions: ContributionSummary) {
+  const snapshotRepos = [
+    { id: 1001, name: "SKILL_SYNC", language: "TypeScript", stargazers_count: 1, forks_count: 0, pushed_at: "2026-09-06T04:57:38Z" },
+    { id: 1002, name: "Build_Club", language: "TypeScript", stargazers_count: 0, forks_count: 0, pushed_at: "2026-12-17T16:42:44Z" },
+    { id: 1003, name: "Lixorv", language: "HTML", stargazers_count: 0, forks_count: 0, pushed_at: "2026-12-18T18:43:51Z" },
+    { id: 1004, name: "LivePulse", language: "JavaScript", stargazers_count: 0, forks_count: 0, pushed_at: "2026-05-19T04:01:03Z" },
+    { id: 1005, name: "Portfolio", language: "TypeScript", stargazers_count: 0, forks_count: 0, pushed_at: "2026-08-23T08:28:00Z" },
+    { id: 1006, name: "college-website", language: "TypeScript", stargazers_count: 1, forks_count: 0, pushed_at: "2026-09-25T14:15:28Z" },
+    { id: 1007, name: "Task_Manager_Backend", language: "JavaScript", stargazers_count: 0, forks_count: 3, pushed_at: "2026-05-04T05:57:06Z" },
+    { id: 1008, name: "multifactor_authentication", language: "JavaScript", stargazers_count: 0, forks_count: 0, pushed_at: "2026-05-04T05:31:49Z" },
+    { id: 1009, name: "Portfolio_generator", language: "JavaScript", stargazers_count: 0, forks_count: 1, pushed_at: "2026-03-10T16:26:02Z" },
+    { id: 1010, name: "Portfolio_generator_backend", language: "JavaScript", stargazers_count: 0, forks_count: 1, pushed_at: "2026-03-10T16:25:00Z" },
+    { id: 1011, name: "ML_Projects", language: "Jupyter Notebook", stargazers_count: 0, forks_count: 0, pushed_at: "2026-07-22T12:38:36Z" },
+    { id: 1012, name: "AI_agents", language: "Python", stargazers_count: 0, forks_count: 0, pushed_at: "2025-12-30T05:45:01Z" },
+    { id: 1013, name: "Todo_List_Project", language: "HTML", stargazers_count: 0, forks_count: 0, pushed_at: "2026-02-21T11:31:15Z" },
+    { id: 1014, name: "Dom_Assignments", language: "HTML", stargazers_count: 0, forks_count: 0, pushed_at: "2026-08-18T10:02:10Z" },
+    { id: 1015, name: "Javascript_Practice", language: "JavaScript", stargazers_count: 0, forks_count: 0, pushed_at: "2026-03-18T05:17:27Z" },
+    { id: 1016, name: "thought-works-repository", language: "JavaScript", stargazers_count: 0, forks_count: 0, pushed_at: "2026-02-17T05:10:30Z" },
+    { id: 1017, name: "localstorageassignment_thoughtworks", language: "HTML", stargazers_count: 0, forks_count: 0, pushed_at: "2026-02-17T11:14:23Z" },
+    { id: 1018, name: "vinay-thoughtworks-intern", language: "HTML", stargazers_count: 0, forks_count: 0, pushed_at: "2026-02-16T11:35:55Z" },
+    { id: 1019, name: "vinay-9490.github.io", language: "HTML", stargazers_count: 0, forks_count: 0, pushed_at: "2026-02-17T07:27:04Z" },
+    { id: 1020, name: "portfolio-storage", language: "HTML", stargazers_count: 0, forks_count: 0, pushed_at: "2026-03-11T07:08:22Z" },
+  ];
+
+  const repos = snapshotRepos
+    .map((r) => {
+      const override = REPO_OVERRIDES[r.name];
+      return {
+        ...r,
+        description: override?.description || "",
+        homepage: override?.homepage || "",
+        html_url: `https://github.com/${GITHUB_USERNAME}/${r.name}`,
+        topics: [] as string[],
+        featured: Boolean(override?.featured),
+        order: override?.order ?? 99,
+      };
+    })
+    .sort((a, b) => {
+      if (a.order !== b.order) return a.order - b.order;
+      return b.pushed_at.localeCompare(a.pushed_at);
+    });
+
+  return {
+    source: "snapshot" as const,
+    user: {
+      login: GITHUB_USERNAME,
+      avatar_url: `https://avatars.githubusercontent.com/${GITHUB_USERNAME}`,
+      name: "Naidu Vinay Kumar Reddy",
+      bio: null,
+      location: "Bhimavaram, India",
+      public_repos: 30,
+      followers: 1,
+      html_url: `https://github.com/${GITHUB_USERNAME}`,
+      total_stars: 2,
+    },
+    topLanguages: [
+      { name: "JavaScript", count: 7, percent: 35 },
+      { name: "HTML", count: 7, percent: 35 },
+      { name: "TypeScript", count: 4, percent: 20 },
+      { name: "Python", count: 1, percent: 5 },
+      { name: "Jupyter Notebook", count: 1, percent: 5 },
+    ],
+    repos,
+    contributions,
+  };
+}
+
 function computeStreaks(days: ContributionDay[]): {
   currentStreak: number;
   longestStreak: number;
@@ -185,8 +257,10 @@ export async function GET() {
     headers.Authorization = `Bearer ${token}`;
   }
 
+  const contributions = await fetchContributions(token);
+
   try {
-    const [userRes, reposRes, contributions] = await Promise.all([
+    const [userRes, reposRes] = await Promise.all([
       fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, {
         headers,
         next: { revalidate: 3600 },
@@ -195,14 +269,12 @@ export async function GET() {
         `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed`,
         { headers, next: { revalidate: 3600 } }
       ),
-      fetchContributions(token),
     ]);
 
     if (!userRes.ok || !reposRes.ok) {
-      return NextResponse.json(
-        { error: "GitHub API unavailable or rate-limited", contributions },
-        { status: 503 }
-      );
+      return NextResponse.json(buildVerifiedFallback(contributions), {
+        headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400" },
+      });
     }
 
     const user = await userRes.json();
@@ -254,6 +326,7 @@ export async function GET() {
 
     return NextResponse.json(
       {
+        source: "live",
         user: {
           login: user.login,
           avatar_url: user.avatar_url,
@@ -276,9 +349,8 @@ export async function GET() {
       }
     );
   } catch {
-    return NextResponse.json(
-      { error: "Failed to query GitHub API" },
-      { status: 502 }
-    );
+    return NextResponse.json(buildVerifiedFallback(contributions), {
+      headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400" },
+    });
   }
 }

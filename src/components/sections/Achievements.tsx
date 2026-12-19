@@ -148,9 +148,9 @@ export default function Achievements() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className="border border-border bg-background/80 p-5 sm:p-6 rounded-sm hover:border-primary/40 transition-colors"
+                  className="border border-border bg-background/80 p-4 sm:p-5 rounded-sm hover:border-primary/40 transition-colors min-w-0 overflow-hidden"
                 >
-                  <p className="font-display font-medium text-primary text-[clamp(1.65rem,3vw,2.45rem)] leading-none mb-2.5">
+                  <p className="font-display font-medium text-primary text-[clamp(1.35rem,2.1vw,1.95rem)] leading-none mb-2.5">
                     <CountUpStat spec={stat} />
                   </p>
                   <p className="font-mono text-[11px] text-secondary tracking-wider uppercase whitespace-nowrap">

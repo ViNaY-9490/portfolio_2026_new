@@ -21,10 +21,9 @@ export default function JudgeShowcase() {
 
         {skillSync && (
           <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.45 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="p-6 sm:p-10 border border-accent/40 bg-surface/60 rounded-sm mb-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -91,10 +90,9 @@ export default function JudgeShowcase() {
 
         {buildClub && (
           <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.45, delay: 0.08 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
             className="p-6 sm:p-8 border border-border bg-surface/40 hover:border-primary/40 transition-colors rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-6"
           >
             <div>

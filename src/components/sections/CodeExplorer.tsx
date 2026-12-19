@@ -285,9 +285,9 @@ export default function CodeExplorer() {
 
           {/* Editor Area */}
           <div className="flex-1 flex flex-col min-w-0 bg-[#0d0d0d]">
-            {/* Tab Bar (horizontal scroll on mobile) */}
-            <div className="flex items-center justify-between bg-[#141414] border-b border-border">
-              <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {/* Tab Bar (horizontal scroll on mobile, zero overlap with Copy) */}
+            <div className="flex items-stretch bg-[#141414] border-b border-border min-w-0">
+              <div className="flex flex-1 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {files.map((file, idx) => {
                   const Icon = file.icon;
                   const active = activeIdx === idx;
@@ -296,7 +296,7 @@ export default function CodeExplorer() {
                       key={file.name}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      className={`flex items-center gap-2 px-4 min-h-[44px] md:min-h-[40px] text-xs font-mono whitespace-nowrap transition-colors border-r border-border/40 ${
+                      className={`flex items-center gap-2 px-4 min-h-[44px] md:min-h-[40px] text-xs font-mono whitespace-nowrap shrink-0 transition-colors border-r border-border/40 ${
                         active
                           ? "bg-[#0d0d0d] text-primary border-t-2 border-t-accent"
                           : "text-secondary hover:bg-[#191919] border-t-2 border-t-transparent"
@@ -313,7 +313,7 @@ export default function CodeExplorer() {
                 type="button"
                 onClick={handleCopy}
                 aria-label={copied ? "Copied file contents" : "Copy file contents"}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 min-h-[40px] font-mono text-[11px] text-secondary hover:text-primary border-l border-border transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 min-h-[44px] md:min-h-[40px] font-mono text-[11px] text-secondary hover:text-primary bg-[#141414] border-l border-border transition-colors"
               >
                 {copied ? (
                   <>
@@ -329,24 +329,24 @@ export default function CodeExplorer() {
               </button>
             </div>
 
-            {/* Code Viewport with fade edge */}
+            {/* Code Viewport — flex column guarantees clean vertical line stacking */}
             <div className="relative flex-1 min-h-[300px] overflow-auto p-4 sm:p-5">
               <AnimatePresence mode="wait">
                 <motion.pre
                   key={activeFile.name}
-                  initial={{ opacity: 0.4 }}
+                  initial={{ opacity: 0.45 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.14 }}
-                  className="font-mono text-[13px] sm:text-sm leading-relaxed"
+                  className="font-mono text-[13px] sm:text-sm leading-relaxed m-0 min-w-max"
                 >
-                  <code>
+                  <code className="flex flex-col">
                     {lines.map((line, i) => (
-                      <div key={i} className="table-row">
-                        <span className="table-cell text-right pr-4 text-zinc-600 select-none tabular-nums sticky left-0 bg-[#0d0d0d]">
+                      <span key={i} className="flex items-start min-h-[1.6em]">
+                        <span className="w-9 shrink-0 text-right pr-3.5 text-zinc-600 select-none tabular-nums">
                           {i + 1}
                         </span>
-                        <span className="table-cell whitespace-pre">
+                        <span className="whitespace-pre">
                           {renderHighlightedLine(line, activeFile.language)}
                           {i === lines.length - 1 && (
                             <span
@@ -357,15 +357,11 @@ export default function CodeExplorer() {
                             />
                           )}
                         </span>
-                      </div>
+                      </span>
                     ))}
                   </code>
                 </motion.pre>
               </AnimatePresence>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none sticky right-0 top-0 bottom-0 w-6 float-right bg-gradient-to-l from-[#0d0d0d] to-transparent md:hidden"
-              />
             </div>
 
             {/* VS Code-style Status Bar */}

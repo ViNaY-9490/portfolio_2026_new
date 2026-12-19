@@ -41,10 +41,9 @@ export default function ClientShowcase() {
           {shipped.map((proj, idx) => (
             <motion.article
               key={proj.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
               className="group p-6 sm:p-8 border border-border bg-surface/50 hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 rounded-sm flex flex-col justify-between"
             >
               <div>

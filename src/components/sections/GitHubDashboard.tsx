@@ -62,6 +62,7 @@ interface ContributionsPayload {
 }
 
 interface DashboardPayload {
+  source?: "live" | "snapshot";
   user: GithubUserPayload;
   topLanguages: { name: string; count: number; percent: number }[];
   repos: GithubRepoPayload[];
@@ -177,7 +178,8 @@ export default function GitHubDashboard() {
             <div className="flex items-center gap-3 mb-4">
               <GitBranch className="w-5 h-5 text-accent" aria-hidden="true" />
               <h2 className="font-mono text-sm tracking-widest text-secondary uppercase">
-                OPEN SOURCE &amp; ACTIVITY
+                OPEN SOURCE &amp; ACTIVITY{" "}
+                {data?.source === "snapshot" ? "· VERIFIED SNAPSHOT" : ""}
               </h2>
             </div>
             <div className="h-[1px] w-20 bg-accent mb-5" />
