@@ -49,7 +49,7 @@ export default function RoleSelector() {
         data-cursor="interactive"
       >
         <CurrentIcon className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-        <span className="text-xs font-mono hidden sm:inline">{currentRole.label}</span>
+        <span className="text-xs font-mono hidden sm:inline whitespace-nowrap">{currentRole.label}</span>
         <span className="text-[11px] font-mono sm:hidden uppercase">{currentRole.id}</span>
       </button>
 

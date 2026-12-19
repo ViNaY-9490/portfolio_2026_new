@@ -59,7 +59,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary" className="hidden md:flex items-center space-x-6 lg:space-x-8">
+          <nav aria-label="Primary" className="hidden lg:flex items-center space-x-6 xl:space-x-8">
             <ul className="flex space-x-6 lg:space-x-8 text-sm font-mono tracking-wider text-secondary">
               {navLinks.map((link) => (
                 <li key={link.name}>
@@ -96,8 +96,8 @@ export default function Navbar() {
             </a>
           </nav>
 
-          {/* Mobile menu button */}
-          <div className="flex items-center space-x-2 md:hidden z-50">
+          {/* Mobile / Tablet menu button */}
+          <div className="flex items-center space-x-2 lg:hidden z-50">
             <RoleSelector />
             <button
               type="button"
@@ -128,7 +128,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col justify-center items-center md:hidden pt-20"
+            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col justify-center items-center lg:hidden pt-20"
           >
             <button
               type="button"

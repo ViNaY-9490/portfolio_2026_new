@@ -123,8 +123,9 @@ export default function TerminalSection() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className="flex-1 bg-transparent border-none outline-none text-primary"
-                autoFocus
+                aria-label="Terminal command input"
+                placeholder="type help"
+                className="flex-1 bg-transparent border-none outline-none text-primary placeholder:text-secondary/40"
               />
             </form>
           </div>
