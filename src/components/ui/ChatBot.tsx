@@ -96,10 +96,12 @@ export default function ChatBot() {
   return (
     <>
       <button
+        type="button"
+        aria-label="Open portfolio AI assistant"
         onClick={() => setIsOpen(true)}
         className={`fixed bottom-6 right-6 p-4 bg-primary text-background rounded-full shadow-lg hover:scale-105 transition-all duration-300 z-50 ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
       >
-        <MessageSquare className="w-6 h-6" />
+        <MessageSquare className="w-6 h-6" aria-hidden="true" />
       </button>
 
       <AnimatePresence>

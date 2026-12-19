@@ -558,7 +558,7 @@ export default function GitHubDashboard({
                             <span>Live</span>
                           </a>
                         )}
-                        <span className="opacity-75">{formatShortDate(repo.pushed_at)}</span>
+                        <span className="text-secondary">{formatShortDate(repo.pushed_at)}</span>
                       </div>
                     </div>
                   </m.article>

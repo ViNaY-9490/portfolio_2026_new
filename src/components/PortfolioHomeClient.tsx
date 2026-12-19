@@ -240,7 +240,7 @@ export default function PortfolioHomeClient({
               </a>
             </div>
 
-            <p className="font-mono text-[10px] text-secondary/50 pt-8">
+            <p className="font-mono text-[10px] text-secondary pt-8">
               © 2026
             </p>
           </div>

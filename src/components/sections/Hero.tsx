@@ -42,12 +42,11 @@ export default function Hero() {
             EARLY-CAREER FULL-STACK ENGINEER · INDIA
           </m.h2>
 
-          <m.p
-            {...settle(0.08)}
+          <p
             className="text-base md:text-lg text-primary/75 max-w-xl mb-7 font-sans font-light leading-relaxed"
           >
             B.Tech IT student at Vishnu Institute of Technology, building software across Python, web development, AI, automation, and real-world product engineering.
-          </m.p>
+          </p>
 
           <m.div
             {...settle(0.1)}

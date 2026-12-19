@@ -51,7 +51,7 @@ export default function Contact() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="mb-12"
             >
-              <h4 className="font-mono text-xs text-secondary mb-4 tracking-widest uppercase">AVAILABLE FOR</h4>
+              <h3 className="font-mono text-xs text-secondary mb-4 tracking-widest uppercase">AVAILABLE FOR</h3>
               <ul className="space-y-2 text-sm font-medium">
                 <li>Entry-level roles</li>
                 <li>Internships</li>
@@ -65,7 +65,7 @@ export default function Contact() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <h4 className="font-mono text-xs text-secondary mb-6 tracking-widest uppercase">SOCIALS</h4>
+              <h3 className="font-mono text-xs text-secondary mb-6 tracking-widest uppercase">SOCIALS</h3>
               <ul className="flex flex-col space-y-4 text-sm font-mono">
                 <li>
                   <a href={`mailto:${portfolioData.profile.email}`} className="group flex items-center space-x-3 text-secondary hover:text-accent transition-colors w-fit">

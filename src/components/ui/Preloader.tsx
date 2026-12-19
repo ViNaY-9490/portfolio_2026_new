@@ -10,8 +10,8 @@ import {
 import { AnimatePresence, m } from "framer-motion";
 
 const SESSION_KEY = "vinay-portfolio-preloaded-v1";
-const MIN_DURATION_MS = 1050;
-const MAX_DURATION_MS = 2500;
+const MIN_DURATION_MS = 850;
+const MAX_DURATION_MS = 1800;
 
 interface PreloaderContextValue {
   ready: boolean;

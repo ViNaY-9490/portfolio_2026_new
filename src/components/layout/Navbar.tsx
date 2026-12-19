@@ -81,7 +81,7 @@ export default function Navbar() {
               title="Command Palette (Cmd+K / Ctrl+K)"
             >
               <Search className="w-3.5 h-3.5 group-hover:text-primary transition-colors" aria-hidden="true" />
-              <span className="opacity-80 group-hover:opacity-100 transition-opacity">
+              <span className="group-hover:text-primary transition-colors">
                 CMD+K
               </span>
             </button>
