@@ -20,7 +20,7 @@ export default function CapabilityMap() {
           
           <div className="lg:w-2/3">
             <h2 className="font-mono text-sm tracking-widest text-secondary mb-12 uppercase">
-              06 / SYSTEM (CAPABILITY MAP)
+              SYSTEM / CAPABILITY MAP
             </h2>
 
             <div className="space-y-16">

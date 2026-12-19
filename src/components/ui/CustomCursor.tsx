@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-  const [isMobile, setIsMobile] = useState(true);
+  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
+  const [cursorState, setCursorState] = useState<"default" | "interactive" | "text">("default");
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    // Check if device has a fine pointer (mouse) and reduced motion is off
     const checkPointer = () => {
-      const fine = window.matchMedia("(pointer: fine)").matches;
+      const fine = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setIsMobile(!fine || reduced);
+      setEnabled(fine && !coarse && !reduced);
     };
     checkPointer();
     window.addEventListener("resize", checkPointer);
@@ -23,64 +23,82 @@ export default function CustomCursor() {
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      // Check if hovering over a clickable element or interactive data-cursor attribute
+      const target = e.target as HTMLElement | null;
+      if (!target) {
+        setCursorState("default");
+        return;
+      }
+
       if (
-        window.getComputedStyle(target).cursor === "pointer" ||
-        target.tagName.toLowerCase() === "button" ||
-        target.tagName.toLowerCase() === "a" ||
-        target.closest("button") ||
-        target.closest("a") ||
-        target.closest('[data-cursor="interactive"]') ||
-        target.dataset.cursor === "interactive"
+        target.closest("a, button, [data-cursor='interactive'], [role='button']")
       ) {
-        setIsHovering(true);
+        setCursorState("interactive");
+      } else if (
+        target.closest("h1, h2, h3, h4, p, li, code, pre, input, textarea, [data-cursor='text']")
+      ) {
+        setCursorState("text");
       } else {
-        setIsHovering(false);
+        setCursorState("default");
       }
     };
 
-    window.addEventListener("mousemove", updateMousePosition);
-    window.addEventListener("mouseover", handleMouseOver);
+    const handleMouseLeave = () => {
+      setMousePosition({ x: -100, y: -100 });
+      setCursorState("default");
+    };
+
+    window.addEventListener("mousemove", updateMousePosition, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
       window.removeEventListener("resize", checkPointer);
       window.removeEventListener("mousemove", updateMousePosition);
       window.removeEventListener("mouseover", handleMouseOver);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 
-  if (isMobile) return null;
+  if (!enabled) return null;
+
+  const size =
+    cursorState === "interactive" ? 18 : cursorState === "text" ? 6 : 10;
+  const opacity =
+    cursorState === "text" ? 0.3 : cursorState === "interactive" ? 0.65 : 0.55;
 
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 w-4 h-4 bg-white rounded-full pointer-events-none z-[100] mix-blend-difference"
+        aria-hidden="true"
+        className="fixed top-0 left-0 rounded-full pointer-events-none z-[100] bg-primary"
         animate={{
-          x: mousePosition.x - 8,
-          y: mousePosition.y - 8,
-          scale: isHovering ? 2.5 : 1,
+          x: mousePosition.x - size / 2,
+          y: mousePosition.y - size / 2,
+          width: size,
+          height: size,
+          opacity,
         }}
         transition={{
           type: "spring",
-          stiffness: 800,
-          damping: 30,
-          mass: 0.1,
+          stiffness: 750,
+          damping: 36,
+          mass: 0.15,
         }}
       />
       <motion.div
-        className="fixed top-0 left-0 w-12 h-12 border border-white/20 rounded-full pointer-events-none z-[99]"
+        aria-hidden="true"
+        className="fixed top-0 left-0 w-9 h-9 border border-primary/25 rounded-full pointer-events-none z-[99]"
         animate={{
-          x: mousePosition.x - 24,
-          y: mousePosition.y - 24,
-          scale: isHovering ? 1.5 : 1,
-          opacity: isHovering ? 0 : 1,
+          x: mousePosition.x - 18,
+          y: mousePosition.y - 18,
+          scale: cursorState === "interactive" ? 1.3 : cursorState === "text" ? 0.6 : 1,
+          opacity: cursorState === "text" ? 0 : 0.7,
         }}
         transition={{
           type: "spring",
-          stiffness: 300,
-          damping: 25,
-          mass: 0.4,
+          stiffness: 320,
+          damping: 26,
+          mass: 0.35,
         }}
       />
     </>

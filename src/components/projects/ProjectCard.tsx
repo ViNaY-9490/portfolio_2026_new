@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { GitBranch, ExternalLink, FileText } from "lucide-react";
-import { portfolioData } from "@/data/portfolio";
+import { FEATURE_FLAGS } from "@/config/features";
 import ProjectVisual from "./ProjectVisual";
 
 type ProjectType = {
@@ -90,7 +90,7 @@ export default function ProjectCard({ project, index }: { project: ProjectType; 
                 <span>GITHUB</span>
               </a>
             )}
-            {portfolioData.uiFlags.showCaseStudySoon && (
+            {FEATURE_FLAGS.SHOW_CASE_STUDY_SOON && (
               <button
                 type="button"
                 className="group flex items-center space-x-2 font-mono text-xs font-bold text-secondary hover:text-primary transition-all duration-300 px-4 py-2"

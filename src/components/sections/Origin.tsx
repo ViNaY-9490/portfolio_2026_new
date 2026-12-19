@@ -18,7 +18,7 @@ export default function Origin() {
               className="sticky top-32"
             >
               <h2 className="font-mono text-sm tracking-widest text-secondary mb-4 uppercase">
-                01 / ORIGIN
+                ORIGIN
               </h2>
               <div className="h-[1px] w-12 bg-accent mb-8"></div>
             </motion.div>

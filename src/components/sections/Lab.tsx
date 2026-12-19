@@ -107,7 +107,7 @@ export default function Lab() {
           className="mb-16"
         >
           <h2 className="font-mono text-sm tracking-widest text-secondary mb-4 uppercase">
-            07 / THE LAB
+            THE LAB
           </h2>
           <div className="h-[1px] w-12 bg-accent" />
         </motion.div>

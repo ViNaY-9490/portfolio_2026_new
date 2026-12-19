@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
+import { FEATURE_FLAGS } from "@/config/features";
 import { GitBranch, Briefcase, Mail, ArrowUpRight } from "lucide-react";
 
 export default function Contact() {
@@ -99,8 +100,8 @@ export default function Contact() {
           
         </div>
         
-        {/* Hidden easter egg hint (toggle portfolioData.uiFlags.showEasterEggHint to restore) */}
-        {portfolioData.uiFlags.showEasterEggHint && (
+        {/* Hidden easter egg hint (toggle FEATURE_FLAGS.SHOW_EASTER_EGG_HINT in src/config/features.ts) */}
+        {FEATURE_FLAGS.SHOW_EASTER_EGG_HINT && (
           <div className="absolute bottom-8 right-12 opacity-5 font-mono text-[10px] pointer-events-none select-none text-right">
             <p>Type &apos;hello&apos;</p>
             <p>Press &apos;V&apos;</p>

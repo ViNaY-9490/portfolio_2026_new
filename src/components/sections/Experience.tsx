@@ -15,7 +15,7 @@ export default function Experience() {
           className="mb-24"
         >
           <h2 className="font-mono text-sm tracking-widest text-secondary mb-4 uppercase">
-            04 / EXPERIENCE
+            EXPERIENCE
           </h2>
           <div className="h-[1px] w-full bg-border" />
         </motion.div>

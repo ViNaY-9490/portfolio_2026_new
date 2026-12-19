@@ -18,7 +18,7 @@ export default function Journey() {
           className="mb-24"
         >
           <h2 className="font-mono text-sm tracking-widest text-secondary mb-4 uppercase">
-            02 / THE JOURNEY
+            THE JOURNEY
           </h2>
           <div className="h-[1px] w-full bg-border" />
         </motion.div>
