@@ -80,3 +80,45 @@ ANALYZE=true npm run build
 - **`pdf2json` dependency:** Left intact because root utility script `extract.js` imports it (and `extract.js` was kept untouched).
 - **Mobile LCP `4.1s` in cold Lighthouse:** Driven strictly by keeping the first-visit `Preloader` overlay enabled under simulated 4× CPU throttling. Real repeat visits skip the preloader instantly.
 - **Live GitHub Contribution Graph:** Set `GITHUB_TOKEN` in server env (`.env.local` / Vercel) to enable the live 5-level GraphQL calendar.
+
+---
+
+## 5. Phase 5A — Top 1% SEO Verification
+
+### Lighthouse (Desktop, after Phase 5A)
+- **Performance:** **`100`**
+- **Accessibility:** **`100`**
+- **Best Practices:** **`100`**
+- **SEO:** **`100`**
+
+### Technical & Endpoint Verification (`http://127.0.0.1:3014`)
+- `GET /` → `200`, `strict-transport-security: max-age=63072000; includeSubDomains; preload`, `x-content-type-options: nosniff`, `x-frame-options: DENY`, `referrer-policy: strict-origin-when-cross-origin`, `x-powered-by: null`
+- `<title>`: `Vinay | Full-Stack Software Engineer` (36 chars)
+- `<meta name="description">`: 151 chars (value prop + CTA)
+- `<link rel="canonical">`: `https://vinayfolio.vercel.app` (single, driven by `NEXT_PUBLIC_SITE_URL`)
+- `<h1>` count: **`1`** (real SSR text with name + sr-only role/handle)
+- `JSON-LD`: **Valid JSON** (`@graph` with `8` items: `Person`, `WebSite`, `ProfilePage`, + `5` verified `SoftwareSourceCode` entries — `SkillSync`, `Build Club VIT`, `LIXORV`, `LivePulse`, `E-Cell VITB Platform`; `<` escaped as `\u003c`)
+- `/sitemap.xml` → `200 application/xml`
+- `/robots.txt` → `200 text/plain` (`Allow: /`, `Disallow: /api/`, `Sitemap:` + `Host:`)
+- `/manifest.webmanifest` → `200 application/manifest+json` (includes `192x192` + `512x512` maskable)
+- `/opengraph-image` & `/twitter-image` → `200 image/png` (`1200×630`)
+- `/icons/icon-192.png` & `/icons/icon-512.png` → `200 image/png`
+- `/mrvinayresume.pdf` → `200 application/pdf`, `Content-Disposition: inline; filename="Naidu-Vinay-Kumar-Reddy-Resume.pdf"`
+- `/does-not-exist-404` → **real HTTP `404`**
+
+### Data Integrity Note
+- `EduLaunch OS`, `FORGE AI`, and a Twitter/X handle were **not found** in this repo, so they were intentionally omitted from `JSON-LD` and `twitter.creator` rather than fabricated. Confirm if you want them added.
+
+### Recommended Future Routes (Do Not Auto-Create Without Approval)
+To capture long-tail project & engineering search queries, consider adding dedicated static case-study routes later:
+- `/projects/skillsync` — targeting *"SkillSync Smart India Hackathon"*
+- `/projects/livepulse` — targeting *"LivePulse React streaming app Thoughtworks"*
+- `/projects/build-club` — targeting *"Build Club VIT Bhimavaram Next.js"*
+- `/projects/ecell-vitb` — targeting *"E-Cell VITB website Next.js MongoDB"*
+
+### Manual Post-Deploy Checklist
+1. Set `NEXT_PUBLIC_SITE_URL` to your exact production domain in Vercel (plus optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION`).
+2. Configure `www` → non-`www` (or reverse) redirect in Vercel Domains so there are zero duplicate canonicals.
+3. Verify the site in **Google Search Console** & **Bing Webmaster Tools**, submit `/sitemap.xml`, and click **Request Indexing** on `/`.
+4. Add your live portfolio URL to your **GitHub profile bio/website**, **LinkedIn Featured/Contact**, and each pinned repo's **About/README** for strong entity backlinks.
+5. Validate social previews in **LinkedIn Post Inspector** and **Facebook Sharing Debugger**.

@@ -33,6 +33,9 @@ export default function Hero() {
               <br />
               REDDY
             </span>
+            <span className="sr-only">
+              {" "}— Early-Career Full-Stack Software Engineer in India (Naidu Vinay Kumar Reddy, ViNaY-9490)
+            </span>
           </m.h1>
 
           <m.h2

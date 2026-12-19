@@ -211,6 +211,8 @@ export default function PortfolioHomeClient({
                 href="https://github.com/ViNaY-9490"
                 target="_blank"
                 rel="noopener noreferrer"
+                title="Naidu Vinay Kumar Reddy on GitHub"
+                aria-label="Naidu Vinay Kumar Reddy on GitHub (opens in a new tab)"
                 className="group flex flex-col items-center gap-2 hover:text-accent transition-colors"
               >
                 <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1">
@@ -222,6 +224,8 @@ export default function PortfolioHomeClient({
                 href="https://www.linkedin.com/in/n-vinay-kumar-reddy"
                 target="_blank"
                 rel="noopener noreferrer"
+                title="Naidu Vinay Kumar Reddy on LinkedIn"
+                aria-label="Naidu Vinay Kumar Reddy on LinkedIn (opens in a new tab)"
                 className="group flex flex-col items-center gap-2 hover:text-accent transition-colors"
               >
                 <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1">
@@ -231,6 +235,8 @@ export default function PortfolioHomeClient({
               </a>
               <a
                 href="mailto:mr.vinay9490@gmail.com"
+                title="Email Naidu Vinay Kumar Reddy"
+                aria-label="Send email to mr.vinay9490@gmail.com"
                 className="group flex flex-col items-center gap-2 hover:text-accent transition-colors"
               >
                 <div className="p-2 rounded-full border border-border group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 group-hover:-translate-y-1">
@@ -240,8 +246,23 @@ export default function PortfolioHomeClient({
               </a>
             </div>
 
-            <p className="font-mono text-[10px] text-secondary pt-8">
-              © 2026
+            <nav
+              aria-label="Footer sections"
+              className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-wider text-secondary"
+            >
+              <a href="#origin" className="hover:text-primary transition-colors">Origin</a>
+              <a href="#experience" className="hover:text-primary transition-colors">Experience</a>
+              <a href="#github" className="hover:text-primary transition-colors">GitHub</a>
+              <a href="#code-explorer" className="hover:text-primary transition-colors">Code Explorer</a>
+              <a href="#work" className="hover:text-primary transition-colors">Projects</a>
+              <a href="#achievements" className="hover:text-primary transition-colors">Proof</a>
+              <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
+              <a href="/mrvinayresume.pdf" className="hover:text-primary transition-colors">Resume PDF</a>
+            </nav>
+
+            <p className="font-mono text-[10px] text-secondary pt-4">
+              © 2026 Naidu Vinay Kumar Reddy
+              <span className="sr-only"> — Last updated December 19, 2026</span>
             </p>
           </div>
         </div>

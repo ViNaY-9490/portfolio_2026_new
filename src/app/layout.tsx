@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "@/components/layout/ClientLayout";
-
-const CANONICAL_URL = "https://vinayfolio.vercel.app";
+import { portfolioData } from "@/data/portfolio";
+import { SITE_META, SITE_URL } from "@/lib/siteConfig";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -30,64 +30,167 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(CANONICAL_URL),
-  title: "Vinay Kumar Reddy | Early-Career Full-Stack Software Engineer",
-  description:
-    "Portfolio of Naidu Vinay Kumar Reddy — B.Tech IT student in India building full-stack web apps, Python automation, AI workflows, and real-world software.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_META.defaultTitle,
+    template: SITE_META.titleTemplate,
+  },
+  description: SITE_META.description,
   keywords: [
     "Naidu Vinay Kumar Reddy",
     "Vinay Kumar Reddy",
-    "Full-Stack Software Engineer",
+    "Vinay Reddy ViNaY-9490",
+    "full stack developer portfolio India",
+    "Next.js developer Bhimavaram",
+    "SkillSync Smart India Hackathon",
     "Software Engineer India",
-    "Next.js",
+    "Thoughtworks Apprentice",
+    "Vishnu Institute of Technology",
     "React",
+    "TypeScript",
     "Python",
     "AI",
-    "Portfolio",
   ],
+  authors: [{ name: SITE_META.fullName, url: SITE_URL }],
+  creator: SITE_META.fullName,
+  publisher: SITE_META.fullName,
+  applicationName: "Vinay Kumar Reddy Portfolio",
+  category: "technology",
   alternates: {
-    canonical: CANONICAL_URL,
+    canonical: "/",
   },
   openGraph: {
-    title: "Vinay Kumar Reddy | Full-Stack Software Engineer",
-    description:
-      "B.Tech IT student and Thoughtworks apprentice building in Python, React, Next.js, AI, and automation.",
-    url: CANONICAL_URL,
+    type: "profile",
+    url: SITE_URL,
+    title: SITE_META.defaultTitle,
+    description: SITE_META.description,
     siteName: "Vinay Kumar Reddy Portfolio",
-    locale: "en_IN",
-    type: "website",
+    locale: SITE_META.locale,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Naidu Vinay Kumar Reddy — Full-Stack Software Engineer in India",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VINAY. | Software Engineer",
-    description:
-      "Portfolio of Vinay Kumar Reddy, exploring AI, Python, full-stack web development, and automation.",
+    title: SITE_META.defaultTitle,
+    description: SITE_META.description,
+    images: ["/twitter-image"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Naidu Vinay Kumar Reddy",
-  alternateName: "Vinay Kumar Reddy",
-  url: CANONICAL_URL,
-  email: "mailto:mr.vinay9490@gmail.com",
-  jobTitle: "Early-Career Full-Stack Software Engineer",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bhimavaram",
-    addressRegion: "Andhra Pradesh",
-    addressCountry: "IN",
-  },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Vishnu Institute of Technology, Bhimavaram",
-  },
-  sameAs: [
-    "https://github.com/ViNaY-9490",
-    "https://www.linkedin.com/in/n-vinay-kumar-reddy/",
-  ],
-};
+function buildJsonLd() {
+  const personId = `${SITE_URL}#person`;
+  const websiteId = `${SITE_URL}#website`;
+
+  const graph = [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: SITE_META.name,
+      alternateName: [SITE_META.fullName, SITE_META.handle],
+      jobTitle: "Full-Stack Software Engineer",
+      url: SITE_URL,
+      image: SITE_META.portraitUrl,
+      email: `mailto:${SITE_META.email}`,
+      sameAs: [SITE_META.github, SITE_META.linkedin],
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "India",
+        addressCountry: "IN",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Vishnu Institute of Technology, Bhimavaram",
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "SV Polytechnic, Tirupati",
+        },
+      ],
+      affiliation: {
+        "@type": "Organization",
+        name: "Thoughtworks",
+      },
+      knowsAbout: [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Java",
+        "C",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "Django",
+        "SQL",
+        "MongoDB",
+        "Vector DB",
+        "OpenAI API",
+        "LangChain",
+        "OpenCV",
+        "MediaPipe",
+        "n8n",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: "Vinay Kumar Reddy Portfolio",
+      url: SITE_URL,
+      publisher: { "@id": personId },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}#profilepage`,
+      url: SITE_URL,
+      name: SITE_META.defaultTitle,
+      dateModified: SITE_META.lastUpdated,
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    // Verified public repositories only — no invented projects
+    ...portfolioData.featuredRepos.map((repo) => ({
+      "@type": "SoftwareSourceCode",
+      name: repo.title,
+      description: repo.tagline,
+      codeRepository: repo.repoUrl,
+      url: repo.liveUrl || repo.repoUrl,
+      programmingLanguage: repo.stack,
+      author: { "@id": personId },
+    })),
+  ];
+
+  // Escape `<` to prevent script-tag breakout
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": graph,
+  }).replace(/</g, "\\u003c");
+}
 
 export default function RootLayout({
   children,
@@ -103,7 +206,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://avatars.githubusercontent.com" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: buildJsonLd() }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-primary selection:bg-accent/30 selection:text-white">
