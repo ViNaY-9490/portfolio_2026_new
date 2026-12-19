@@ -43,7 +43,7 @@ export default function Home() {
       <Navbar />
 
       <Hero />
-      <ModeBar />
+      {FEATURE_FLAGS.SHOW_MODE_BAR && <ModeBar />}
 
       <AnimatePresence mode="wait">
         <motion.div
